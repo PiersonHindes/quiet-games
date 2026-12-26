@@ -182,13 +182,18 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:12p
 .guide td:first-child{font-weight:800;padding-right:10px;white-space:nowrap}
 .guide td:last-child:not(:first-child){font-weight:700}
 @media(max-height:700px){.guide canvas{height:150px}}
+#help{position:fixed;font:800 25px/1 Nunito,sans-serif;display:grid;place-items:center}
+:is([data-g=S],[data-g=G]) #help{top:calc(var(--st) + 6px);left:max(50px,calc(50vw - 200px));width:40px;height:48px}
+:is([data-g=S],[data-g=G]) #hud{padding-left:76px}
+:is([data-g=K],[data-g=H]) #dock #help{top:calc(var(--st) + 2px);right:max(50px,calc(50vw - 200px));width:36px;height:27px;padding:0;font-size:18px;border:7px solid;border-image:var(--wood) 16 fill/7px}
+:is([data-g=K],[data-g=H]) #help::after{content:'';position:absolute;inset:-12px -9px -25px -14px}
+:is([data-g=S],[data-g=G]) #sheet.guide{padding-left:20px;padding-right:20px;height:auto;max-height:calc(100% - var(--st) - 56px)}
+:is([data-g=S],[data-g=G]) .guide .head{padding-left:0}
+:is([data-g=S],[data-g=G]) .guide .feet{margin:10px 0 4px}
+:is([data-g=S],[data-g=G]) .guide .feet button{border:0;border-image:none;border-radius:25px;background:#fff;color:var(--ink);font:800 18px Nunito,sans-serif;text-shadow:none}
 /* Sinkhole */
 #goH b{font:700 36px/1 Almendra,serif}
 #goH span{padding:50px 20px 12px}
-#tally .nx{gap:7px}
-#tally .nx b{font-weight:800}
-#tally .nx i{width:64px;height:8px;border-radius:4px;background:#3b220f99;overflow:hidden}
-#tally .nx u{display:block;height:100%;background:#f0c98a}
 #order{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--low) + 4px);width:max-content;max-width:calc(100% - 24px);text-align:center;border:9px solid;border-image:var(--paper) 14 fill/9px;padding:0 5px;color:#4b2f17;font-size:16px;font-weight:800;line-height:1.2;pointer-events:none}
 #order:empty{display:none}
 #dock:has(#gather:not([hidden]))~#order{bottom:calc(var(--low) + 72px)}
@@ -212,7 +217,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:12p
     <div id="toast"></div><div id="hint"></div>
     <div id="shelf" hidden><header><h2>Build</h2><button id="shut" aria-label="Close"></button></header><div id="kinds"></div><div id="wares"></div></div>
     <div id="surf" hidden></div>
-    <div id="dock"><button id="back" aria-label="Back"><svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M17 4 8 13l9 9"/></svg></button><div id="tabs" hidden></div><button id="realm" hidden></button><button id="alt" hidden></button><button id="gather" hidden>Gather lights</button></div>
+    <div id="dock"><button id="back" aria-label="Back"><svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M17 4 8 13l9 9"/></svg></button><button id="help" aria-label="Guide">?</button><div id="tabs" hidden></div><button id="realm" hidden></button><button id="alt" hidden></button><button id="gather" hidden>Gather lights</button></div>
     <div id="order" hidden></div>
   </div>
   <div id="home">
@@ -220,7 +225,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:12p
     <button id="goH"><canvas id="pH"></canvas><span><b>Sinkhole</b><i id="infoH"></i></span></button>
     <button id="goS"><canvas id="pS"></canvas><span><b>Slingshot</b><i id="infoS"></i></span></button>
     <button id="goG"><canvas id="pG"></canvas><span><b>Glasshouse</b><i id="infoG"></i></span></button>
-    <div id="more"><button id="guide">Guide</button><button id="progress">Progress</button></div>
+    <div id="more"><button id="progress">Progress</button></div>
     <button id="credits">Credits</button>
   </div>
   <div id="sheet" hidden></div>
@@ -1213,13 +1218,12 @@ const K={
 };
 
 /* ---------- Sinkhole ---------- */
-const FIT=.9; // a thing falls in when its size is under this share of the hole
-const THINGS={ // n: one, m: many, r: size in tiles, c: coin
-  hen:{n:'hen',m:'hens',r:.11,c:1},folk:{n:'villager',m:'villagers',r:.13,c:1},sack:{n:'sack',m:'sacks',r:.14,c:1},barrel:{n:'barrel',m:'barrels',r:.16,c:1},crate:{n:'crate',m:'crates',r:.18,c:1},
-  bush:{n:'bush',m:'bushes',r:.2,c:1},sheep:{n:'sheep',m:'sheep',r:.23,c:2},hay:{n:'haystack',m:'haystacks',r:.27,c:2},tree:{n:'tree',m:'trees',r:.31,c:2},cart:{n:'cart',m:'carts',r:.35,c:3},rock:{n:'boulder',m:'boulders',r:.38,c:3},well:{n:'well',m:'wells',r:.42,c:5,b:1},
-  house0:{n:'hut',m:'huts',r:.46,c:5,b:1},market:{n:'market',m:'markets',r:.49,c:7,b:1},house1:{n:'cottage',m:'cottages',r:.52,c:7,b:1},granary:{n:'granary',m:'granaries',r:.54,c:8,b:1},farm:{n:'barn',m:'barns',r:.55,c:8,b:1},smith:{n:'blacksmith',m:'blacksmiths',r:.57,c:9,b:1},
-  house2:{n:'townhouse',m:'townhouses',r:.6,c:10,b:1},mill:{n:'windmill',m:'windmills',r:.62,c:11,b:1},tavern:{n:'tavern',m:'taverns',r:.64,c:12,b:1},chapel:{n:'chapel',m:'chapels',r:.66,c:13,b:1},house3:{n:'merchant’s house',m:'merchants’ houses',r:.69,c:14,b:1},tower:{n:'watchtower',m:'watchtowers',r:.7,c:15,b:1},
-  house4:{n:'noble house',m:'noble houses',r:.75,c:18,b:1},school:{n:'school',m:'schools',r:.76,c:19,b:1},abbey:{n:'abbey',m:'abbeys',r:.78,c:20,b:1},house5:{n:'mansion',m:'mansions',r:.81,c:24,b:1},cathedral:{n:'cathedral',m:'cathedrals',r:1.12,c:60,b:1,two:1},keep:{n:'castle',m:'castles',r:1,c:100,b:1,two:1}};
+const THINGS={ // n: one, m: many, c: coin, r: the hole it needs, measured from its picture so what looks like it fits does
+  hen:{n:'hen',m:'hens',r:.1,c:1},folk:{n:'villager',m:'villagers',r:.08,c:1},sack:{n:'sack',m:'sacks',r:.1,c:1},barrel:{n:'barrel',m:'barrels',r:.11,c:1},crate:{n:'crate',m:'crates',r:.15,c:1},
+  bush:{n:'bush',m:'bushes',r:.17,c:1},sheep:{n:'sheep',m:'sheep',r:.17,c:2},hay:{n:'haystack',m:'haystacks',r:.2,c:2},tree:{n:'tree',m:'trees',r:.21,c:2},cart:{n:'cart',m:'carts',r:.26,c:3},rock:{n:'boulder',m:'boulders',r:.24,c:3},well:{n:'well',m:'wells',r:.27,c:5,b:1},
+  house0:{n:'hut',m:'huts',r:.42,c:5,b:1},market:{n:'market',m:'markets',r:.56,c:7,b:1},house1:{n:'cottage',m:'cottages',r:.46,c:7,b:1},granary:{n:'granary',m:'granaries',r:.37,c:8,b:1},farm:{n:'barn',m:'barns',r:.41,c:8,b:1},smith:{n:'blacksmith',m:'blacksmiths',r:.41,c:9,b:1},
+  house2:{n:'townhouse',m:'townhouses',r:.5,c:10,b:1},mill:{n:'windmill',m:'windmills',r:.35,c:11,b:1},tavern:{n:'tavern',m:'taverns',r:.5,c:12,b:1},chapel:{n:'chapel',m:'chapels',r:.41,c:13,b:1},house3:{n:'merchant’s house',m:'merchants’ houses',r:.54,c:14,b:1},tower:{n:'watchtower',m:'watchtowers',r:.33,c:15,b:1},
+  house4:{n:'noble house',m:'noble houses',r:.57,c:18,b:1},school:{n:'school',m:'schools',r:.46,c:19,b:1},abbey:{n:'abbey',m:'abbeys',r:.56,c:20,b:1},house5:{n:'mansion',m:'mansions',r:.61,c:24,b:1},cathedral:{n:'cathedral',m:'cathedrals',r:.92,c:60,b:1,two:1},keep:{n:'castle',m:'castles',r:1.27,c:100,b:1,two:1}};
 const TOWNS=['Little Wickham','Barrowby','Oxcombe','Snowbridge','Thistledown','Marlow Green','Applegarth','Frostwick','Willowmere','Haystead','Copper Hill','Whitmoor'];
 const PITS=[['Old Well','#4f8fc0'],['Mole End','#c4513f'],['Dry Pond','#8a5bb0'],['The Cellar','#d99a2b']];
 const GROW={ // upgrades between towns
@@ -1228,17 +1232,17 @@ const HO={
   s:load('sinkhole',{town:0,coin:0,stars:0,up:{},run:null}),art:new Map(),
   P:Object.create(K,{art:{value:new Map(),writable:true},season:{value:0,writable:true}}), // paints with Kingsbrook's brushes, on its own land
   up(k){return this.s.up[k]||0},
-  start0(){return .3+.022*this.up('size')},
+  start0(){return .22+.016*this.up('size')},
   name(t){return(t<TOWNS.length?'':['Upper ','Old ','New ','Far '][Math.floor(t/TOWNS.length-1)%4])+TOWNS[t%TOWNS.length]},
   /* ---- laying out a town ---- */
   make(town,seed){
     const N=Math.min(44,30+town*2),c=N/2-1,P=this.P,w={town,seed,N,things:[],b:[]};let q=0;const rnd=()=>hash(q++,seed),pick=a=>a[Math.floor(rnd()*a.length)];
-    const se=town%4;if(P.season!==se)P.art.clear();P.season=se;P.land=new Map();P.field=new Map();P.occ=new Map();P.graze=null;P.d={seed,path:{},cut:{},b:w.b,rank:Math.min(4,town+1)};
+    const se=town%4;if(P.season!==se)P.art.clear();P.season=se;P.land=new Map();P.field=new Map();P.occ=new Map();P.graze=null;P.d={seed,path:{},cut:{},b:w.b,rank:Math.min(4,town+2)};
     for(let j=-4;j<N+4;j++)for(let i=-4;i<N+4;i++)P.land.set(P.key(i,j),'grass');
     const lines=[c-2,c+3],path=P.d.path;for(let a=c-2;(a-=4+Math.floor(rnd()*2))>=2;)lines.unshift(a);for(let a=c+3;(a+=4+Math.floor(rnd()*2))<=N-3;)lines.push(a);
     const lo=lines[0],hi=lines[lines.length-1],paved=town>2?3:town>0?2:1,run=(a,b,fn,inner)=>{if(inner||rnd()>.24)for(let k=a;k<=b;k++)fn(k)};
     for(const l of lines)for(let i=0;i<lines.length-1;i++){const near=l===c-2||l===c+3,v=near&&lines[i]===c-2?paved:1;run(lines[i],lines[i+1],k=>{path[P.key(k,l)]=Math.max(v,path[P.key(k,l)]||0)},near);run(lines[i],lines[i+1],k=>{path[P.key(l,k)]=Math.max(v,path[P.key(l,k)]||0)},near)}
-    const add=(k,x,y,o)=>{const T=THINGS[k];w.things.push({k,x,y,hx:x,hy:y,r:k==='keep'?[.8,1.1,1.16,1.22][P.d.rank-1]:T.r,c:k==='keep'?[60,80,100,130][P.d.rank-1]:T.c,v:Math.floor(rnd()*6),i:w.things.length,...o});if(T.b){const s=k.startsWith('house')?'house':k;w.b.push({k:s,x:T.two?x-.5:x,y:T.two?y-.5:y,id:w.b.length})}};
+    const add=(k,x,y,o)=>{const T=THINGS[k];w.things.push({k,x,y,hx:x,hy:y,r:T.r,c:T.c,v:Math.floor(rnd()*6),i:w.things.length,...o});if(T.b){const s=k.startsWith('house')?'house':k;w.b.push({k:s,x:T.two?x-.5:x,y:T.two?y-.5:y,id:w.b.length})}};
     const near4=(i,j)=>[[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>path[P.key(i+a,j+b)]),two=new Set();
     add('keep',c+.5,c+.5);if(town>2){const x=c+4,y=c;[[0,0],[1,0],[0,1],[1,1]].forEach(([a,b])=>{two.add(P.key(x+a,y+b));delete path[P.key(x+a,y+b)]});add('cathedral',x+.5,y+.5)}
     const at=(k,i,j,s=.6,o)=>add(k,i+(rnd()-.5)*s,j+(rnd()-.5)*s,o),civic=['chapel','tavern','market','well','smith','granary',...(town>0?['mill','tower']:['mill']),...(town>1?['school','abbey']:[])];
@@ -1253,9 +1257,9 @@ const HO={
       else if(m<.36&&!near){P.field.set(k,Math.floor(i/4)+Math.floor(j/4)*5);if(z<.3)at('hay',i,j,.5);else if(z<.5)at('sheep',i,j,.6);else if(z<.62)at('sack',i,j,.6);else if(z>.965)add('farm',i,j)}
       else{for(const[t,p]of[['bush',.3],['hen',.16],['sheep',.13],['barrel',near?.22:.05],['crate',near?.2:.04],['tree',.13],['rock',.045]])if(rnd()<p)at(t,i,j,.8)}
     }
-    w.total=w.things.reduce((a,o)=>a+this.mass(o),0);w.big=w.things[0].r/FIT*1.03;w.kinds=[...new Set(w.things.map(o=>o.k))].map(k=>[k,w.things.find(o=>o.k===k).r]).sort((a,b)=>a[1]-b[1]);
+    w.total=w.things.reduce((a,o)=>a+this.mass(o),0);w.big=w.things[0].r*1.03;w.kinds=[...new Set(w.things.map(o=>o.k))].map(k=>[k,w.things.find(o=>o.k===k).r]).sort((a,b)=>a[1]-b[1]);
     // Three orders, each for something bigger
-    const many=k=>w.things.filter(o=>o.k===k).length,used=new Set();w.orders=[[.1,.3],[.3,.56],[.5,.8]].map(([a,b],n)=>{const f=w.kinds.filter(([k,r])=>r>=a&&r<b&&!used.has(k)&&many(k)>=[8,4,2][n]);if(!f.length)return null;const k=f[Math.floor(hash(n,seed+5)*f.length)][0];used.add(k);return{k,n:clamp(Math.round(many(k)*[.35,.4,.5][n]),2,[14,12,6][n]),c:Math.round([100,200,300][n]*(1+town*.2))}}).filter(Boolean);
+    const many=k=>w.things.filter(o=>o.k===k).length,used=new Set();w.orders=[[.09,.22],[.22,.44],[.44,.65]].map(([a,b],n)=>{const f=w.kinds.filter(([k,r])=>r>=a&&r<b&&!used.has(k)&&many(k)>=[8,4,2][n]);if(!f.length)return null;const k=f[Math.floor(hash(n,seed+5)*f.length)][0];used.add(k);return{k,n:clamp(Math.round(many(k)*[.35,.4,.5][n]),2,[14,12,6][n]),c:Math.round([100,200,300][n]*(1+town*.2))}}).filter(Boolean);
     return w;
   },
   mass:o=>Math.pow(o.r,1.5),
@@ -1265,21 +1269,20 @@ const HO={
   start(){
     const run=this.s.run?.town===this.s.town?this.s.run:null,seed=run?.seed||1+Math.floor(rand(9000)),w=this.w=this.make(this.s.town,seed),N=w.N;
     this.now=0;this.h={x:run?.x??w.N/2-.5,y:run?.y??N-3,m:run?.m||0,me:1,safe:2};this.h.R=this.radius(this.h.m);this.order=run?.order||0;this.ate={...run?.ate};this.won=!!run?.won;this.lost=0;
-    this.pits=PITS.slice(0,Math.min(4,w.town)).map(([n,c],i)=>{const o=run?.pits?.[i]||{};return{n,c,x:o.x??[2,N-3,2,N-3][i],y:o.y??[2,2,N-6,N-6][i],m:o.m||0,ate:o.ate||0,dead:!!o.dead,think:0,R:.3}});
+    this.pits=PITS.slice(0,Math.min(4,w.town)).map(([n,c],i)=>{const o=run?.pits?.[i]||{};return{n,c,x:o.x??[2,N-3,2,N-3][i],y:o.y??[2,2,N-6,N-6][i],m:o.m||0,ate:o.ate||0,dead:!!o.dead,think:0,R:.22}});
     w.things.forEach((o,i)=>{o.gone=run?!!(parseInt(run.gone[i>>2]||'0',16)>>(i&3)&1):false});this.count();
     this.falls=[];this.pops=[];this.stick=null;this.old=5;this.z=this.zoom();[this.cx,this.cy]=K.iso(this.h.x,this.h.y);K.base=null;this.floor();
-    $('tally').hidden=$('order').hidden=false;this.hud();toast(this.name(w.town));if(!run)hint(this.s.town||this.s.coin?'Drag anywhere to move':'Drag anywhere to move. Swallow small things to grow');
+    $('tally').hidden=$('order').hidden=false;this.hud();toast(this.name(w.town));if(!run)hint('Drag anywhere to move');
   },
   leave(){
     if(!this.w||game!==this)return;const w=this.w;let g='';for(let i=0;i<w.things.length;i+=4){let v=0;for(let k=0;k<4;k++)if(w.things[i+k]?.gone)v|=1<<k;g+=v.toString(16)}
     const n=v=>Math.round(v*1e3)/1e3;this.s.run={town:w.town,seed:w.seed,x:n(this.h.x),y:n(this.h.y),m:n(this.h.m),order:this.order,ate:this.ate,won:this.won,gone:g,pits:this.pits.map(p=>({x:n(p.x),y:n(p.y),m:n(p.m),ate:n(p.ate),dead:p.dead}))};save('sinkhole',this.s)},
-  count(){const w=this.w;this.left=w.things.filter(o=>!o.gone).length;const next=w.kinds.find(([k,r])=>r>this.h.R*FIT&&w.things.some(o=>o.k===k&&!o.gone));this.next=next;this.prev=[...w.kinds].reverse().find(([,r])=>r<=this.h.R*FIT)?.[1]||0},
+  count(){this.left=this.w.things.filter(o=>!o.gone).length},
   share(){return 1-this.left/this.w.things.length},
-  zoom(){return lerp(1.6,.82,clamp((this.h.R-.3)/1.1,0,1))*clamp(Math.min(W,H*.6)/390,.9,1.3)},
+  zoom(){return lerp(1.75,.86,clamp((this.h.R-.22)/1.05,0,1))*clamp(Math.min(W,H*.6)/390,.9,1.3)},
   hud(){
-    const nx=this.next,a=nx?clamp((this.h.R*FIT-this.prev)/(nx[1]-this.prev),0,1):1,t=nx?THINGS[nx[0]].n:'Everything fits',coin=Math.floor(this.s.coin),key=coin+t+Math.floor(this.share()*100);
-    if(this.key!==key||!$('tally').firstChild){this.key=key;$('tally').innerHTML='<span>'+ico('c')+coin+'</span><span>'+Math.floor(this.share()*100)+'%</span><span class="nx"><b></b>'+(nx?'<i><u></u></i>':'')+'</span>';$('tally').querySelector('b').textContent=t[0].toUpperCase()+t.slice(1)}
-    const u=$('tally').querySelector('u');if(u)u.style.width=Math.round(a*100)+'%';
+    const coin=Math.floor(this.s.coin),key=coin+'_'+Math.floor(this.share()*100);
+    if(this.key!==key||!$('tally').firstChild){this.key=key;$('tally').innerHTML='<span>'+ico('c')+coin+'</span><span>'+Math.floor(this.share()*100)+'%</span>'}
     const q=this.w.orders[this.order],txt=q?'Swallow '+q.n+' '+THINGS[q.k].m+': '+Math.min(this.ate[q.k]||0,q.n):this.won?this.share()<.95?'Clear 95% for the last star':'':'Swallow the castle';if($('order').textContent!==txt)$('order').textContent=txt;
     const b=$('gather'),new_=!this.won&&this.left>this.w.things.length-6&&Object.keys(GROW).some(k=>this.price(k)<=this.s.coin);b.hidden=!(this.won||new_);if(!b.hidden)face(b,'',this.won?'Finish town':'Upgrades');
   },
@@ -1288,45 +1291,56 @@ const HO={
   drag(x,y){const s=this.stick;if(!s)return;s.px=x;s.py=y;const dx=x-s.x,dy=y-s.y,d=Math.hypot(dx,dy);if(d>54){s.x=x-dx/d*54;s.y=y-dy/d*54}},
   lift(){this.stick=null},
   eat(o,h){
-    o.gone=true;this.left--;o.fall={t:0,h,x:o.x,y:o.y,a:(o.x-h.x)-(o.y-h.y)>=0?-1:1,d:.42+o.r*.4};this.falls.push(o);
+    o.gone=true;this.left--;o.fall={h,x:o.x-h.x,y:o.y-h.y,z:o.z||0,vz:30+(o.f||0)*120,f:o.f||0,vf:(o.vf||0)*.6+1+hash(o.i,7)*1.6,ax:o.ax||0,ay:o.ay||0};this.falls.push(o);
     const m=this.mass(o);if(!h.me){h.m+=m*.6;h.ate+=m;return}
     h.m+=m*(1+.1*this.up('grow'));const c=o.c*(1+.15*this.up('purse'));this.s.coin+=c;if(THINGS[o.k].b)this.pops.push({s:'+'+Math.round(c),x:o.x,y:o.y,l:1});
     this.ate[o.k]=(this.ate[o.k]||0)+1;
     if(o.k==='keep'){this.won=true;toast('The castle is yours')}
   },
   update(dt){
-    if(!$('sheet').hidden)return;this.now+=dt;const w=this.w,N=w.N,h=this.h,was=this.next;
+    if(!$('sheet').hidden)return;this.now+=dt;const w=this.w,N=w.N,h=this.h;
     // your own hole
     if(h.safe>0)h.safe-=dt;const s=this.stick;let vx=0,vy=0;if(s){const dx=s.px-s.x,dy=s.py-s.y,d=Math.hypot(dx,dy);if(d>5){const a=dx/TW+dy/TH,b=dy/TH-dx/TW,l=Math.hypot(a,b),f=Math.min(1,d/40);vx=a/l*f;vy=b/l*f}}
     const sp=(1.75+h.R*.75)*(1+.07*this.up('speed')),e=1-Math.exp(-dt*12);h.vx=lerp(h.vx||0,vx*sp,e);h.vy=lerp(h.vy||0,vy*sp,e);h.x=clamp(h.x+h.vx*dt,-.4,N-.6);h.y=clamp(h.y+h.vy*dt,-.4,N-.6);
-    const pull=.05+.07*this.up('pull'),holes=[h,...this.pits.filter(p=>!p.dead)];
+    const pull=.07*this.up('pull'),holes=[h,...this.pits.filter(p=>!p.dead)];
     for(const p of this.pits)if(!p.dead)this.mind(p,dt);
     let small=false;const fear=h.R+1;
-    for(const o of w.things){if(o.gone)continue;o.shake=0;
-      for(const p of holes){const dx=p.x-o.x,dy=p.y-o.y,reach=p.R+o.r+(p.me?pull:.1);if(dx>reach||dx<-reach||dy>reach||dy<-reach)continue;const d=Math.hypot(dx,dy);if(d>reach)continue;
-        if(o.r<=p.R*FIT){if(!p.me&&p.ate>=this.quota)continue;if(d<p.R-o.r*.5){this.eat(o,p);break}const v=(p.me?1.5+pull*4:1.4)*dt*(1.15-d/reach*.6);o.x+=dx/d*Math.min(v,d);o.y+=dy/d*Math.min(v,d)}
-        else if(p.me&&d<p.R*.7+o.r)o.shake=1}
-      if(o.gone)continue;if(!small&&o.r<=h.R*FIT)small=true;
-      if(o.k==='folk'||o.k==='hen'||o.k==='sheep'){const dx=o.x-h.x,dy=o.y-h.y,d=Math.hypot(dx,dy);
+    for(const o of w.things){if(o.gone)continue;let on=null,d=0,dx=0,dy=0;
+      for(const p of holes){dx=p.x-o.x;dy=p.y-o.y;const reach=p.R+(p.me&&pull?o.r+pull:0);if(dx>reach||dx<-reach||dy>reach||dy<-reach)continue;const fits=o.r<=p.R;if(!p.me&&(!fits||p.ate>=this.quota))continue;d=Math.hypot(dx,dy);
+        if(d<p.R){on=p;break}if(fits&&d<reach){const v=(.4+pull*5)*dt;o.x+=dx/d*v;o.y+=dy/d*v}}
+      if(on||o.z||o.f)this.tip(o,on,d,dx,dy,dt);
+      if(o.gone)continue;if(!small&&o.r<=h.R)small=true;
+      if(!on&&(o.k==='folk'||o.k==='hen'||o.k==='sheep')){const dx=o.x-h.x,dy=o.y-h.y,d=Math.hypot(dx,dy);
         if(d<fear&&d>.01){const v=(o.k==='hen'?1.3:1)*dt;o.x=clamp(o.x+dx/d*v,-.3,N-.7);o.y=clamp(o.y+dy/d*v,-.3,N-.7);o.run=1}
         else{o.run=0;const a=this.now*.35+o.i*2.4;const tx=o.hx+Math.sin(a)*.45,ty=o.hy+Math.cos(a*.8)*.45,q=Math.min(1,dt*.7);o.x+=(tx-o.x)*q;o.y+=(ty-o.y)*q}}
     }
     // never stuck: if nothing left is small enough, the ground gives way a little
     if(!small&&this.left)h.m+=this.need()*.05*dt;
-    const to=this.radius(h.m);h.R+=(to-h.R)*Math.min(1,dt*5);this.count_=(this.count_||0)+dt;if(this.count_>.15){this.count_=0;this.count();if(was&&this.next!==was&&was[1]<=h.R*FIT&&THINGS[was[0]].b&&!this.falls.some(o=>o.k==='keep'))this.pops.push({s:'You can swallow '+THINGS[was[0]].m,x:h.x,y:h.y,l:1.6,big:1})}
+    const to=this.radius(h.m);h.R+=(to-h.R)*Math.min(1,dt*5);
     for(const p of this.pits){if(p.dead)continue;const d=Math.hypot(p.x-h.x,p.y-h.y);
       if(h.R>p.R*1.1&&d<h.R-p.R*.35){p.dead=true;h.m+=this.need()*.07;const c=Math.round((150+w.town*50)*(1+.15*this.up('purse')));this.s.coin+=c;toast('You swallowed '+p.n);this.pops.push({s:'+'+c,x:p.x,y:p.y,l:1.4})}
       else if(p.R>h.R*1.15&&d<p.R-h.R*.35&&h.safe<=0){h.m*=.75;h.safe=4;const far=[[2,2],[N-3,2],[2,N-3],[N-3,N-3]].sort((a,b)=>Math.min(...this.pits.map(q=>q.dead?99:Math.hypot(q.x-b[0],q.y-b[1])))-Math.min(...this.pits.map(q=>q.dead?99:Math.hypot(q.x-a[0],q.y-a[1]))))[0];[h.x,h.y]=far;h.vx=h.vy=0;this.stick=null;toast(p.n+' got you. You shrank a little')}}
-    for(const o of this.falls)o.fall.t+=dt/o.fall.d;this.falls=this.falls.filter(o=>o.fall.t<1);for(const p of this.pops)p.l-=dt*.9;this.pops=this.pops.filter(p=>p.l>0);
+    for(const o of this.falls){const f=o.fall,p=f.h;f.vz+=950*dt;f.z+=f.vz*dt;f.f=Math.min(1.5,f.f+f.vf*dt);const l=Math.hypot(f.x,f.y),m=Math.max(0,p.R-o.r*.75),q=l>m?Math.max(m,l-dt*5)/l:1-dt*1.5;f.x*=q;f.y*=q;o.x=p.x+f.x;o.y=p.y+f.y;f.end??=this.look(o).oy+16;f.out=f.z>f.end+p.R*40}
+    this.falls=this.falls.filter(o=>!o.fall.out);for(const p of this.pops)p.l-=dt*.9;this.pops=this.pops.filter(p=>p.l>0);
     const [x,y]=K.iso(h.x,h.y),c=1-Math.exp(-dt*7);this.cx+=(x-this.cx)*c;this.cy+=(y-this.cy)*c;this.z+=(this.zoom()-this.z)*Math.min(1,dt*1.5);this.hud();
     this.old-=dt;if(this.old<0){this.old=6;this.leave()}
     const q=w.orders[this.order];if(q&&(this.ate[q.k]||0)>=q.n){this.s.coin+=q.c;this.order++;toast('Order done. +'+q.c+' coin')}
     if(!this.left&&this.won&&!this.falls.length){this.lost+=dt;if(this.lost>1.2)this.finish()}
   },
+  // A thing with its middle over the hole loses its footing. If it fits, it tips over the edge and goes. If not, it dips in,
+  // jams on the far side, and rocks back upright as the hole moves away. Only things touching a hole are ever worked out.
+  tip(o,p,d,dx,dy,dt){
+    let f=0,z=0;
+    if(p){const R=p.R,ax=d>.02?(dx-dy)*.707/d:0,ay=d>.02?(dx+dy)*.707/d:0,q=Math.min(1,dt*(o.f?9:60));o.ax=lerp(o.ax||0,ax,q);o.ay=lerp(o.ay||0,ay,q);
+      if(o.r<=R){if(d<R-o.r*.6||o.f>.5)return this.eat(o,p);o.vf=(o.vf||0)+dt*(9+7*d/R);o.f=(o.f||0)+o.vf*dt;o.z=(o.z||0)+dt*(12+o.f*70);const v=Math.min(d,dt*(.5+o.f*4));o.x+=dx/d*v;o.y+=dy/d*v;return}
+      f=clamp((d+R-o.r)/(R+o.r),0,.5)*.85;z=(R/o.r)**2*(7+o.r*16)*(1-.45*d/R);if(d>.02){o.x+=(p.vx||0)*dt*.2;o.y+=(p.vy||0)*dt*.2}}
+    o.vf=(o.vf||0)+((f-(o.f||0))*130-(o.vf||0)*13)*dt;o.f=(o.f||0)+o.vf*dt;o.vz=(o.vz||0)+((z-(o.z||0))*150-(o.vz||0)*17)*dt;o.z=Math.max(0,(o.z||0)+o.vz*dt);
+    if(!p&&Math.abs(o.f)<.006&&o.z<.3&&Math.abs(o.vf)<.05)o.f=o.z=o.vf=o.vz=0;
+  },
   get quota(){return this.w.total*.2/Math.max(1,this.pits.length)},
   mind(p,dt){ // the other holes: they eat, wander, and keep out of the way of anything bigger. They never hunt you
-    const h=this.h,N=this.w.N;p.R=Math.min(.72,this.radius(p.m,.3));const d=Math.hypot(p.x-h.x,p.y-h.y);p.think-=dt;
-    if(p.think<=0){p.think=.7+Math.random()*.6;let best=-1;p.to=p.ate>=this.quota?{x:rand(N-2,1),y:rand(N-2,1)}:null;if(!p.to)for(let i=0;i<50;i++){const o=this.w.things[Math.floor(Math.random()*this.w.things.length)];if(o.gone||o.r>p.R*FIT)continue;const v=o.r/(1.2+Math.hypot(o.x-p.x,o.y-p.y));if(v>best){best=v;p.to=o}}else p.think=3}
+    const h=this.h,N=this.w.N;p.R=Math.min(.52,this.radius(p.m,.22));const d=Math.hypot(p.x-h.x,p.y-h.y);p.think-=dt;
+    if(p.think<=0){p.think=.7+Math.random()*.6;let best=-1;p.to=p.ate>=this.quota?{x:rand(N-2,1),y:rand(N-2,1)}:null;if(!p.to)for(let i=0;i<50;i++){const o=this.w.things[Math.floor(Math.random()*this.w.things.length)];if(o.gone||o.r>p.R)continue;const v=o.r/(1.2+Math.hypot(o.x-p.x,o.y-p.y));if(v>best){best=v;p.to=o}}else p.think=3}
     let dx=(p.to?.x??N/2)-p.x,dy=(p.to?.y??N/2)-p.y;if(h.R>p.R*1.1&&d<h.R+1.8){dx=p.x-h.x+(N/2-p.x)*.15;dy=p.y-h.y+(N/2-p.y)*.15}
     const l=Math.hypot(dx,dy)||1,v=Math.min(1.3+p.R*.5,l*4);p.vx=lerp(p.vx||0,dx/l*v,Math.min(1,dt*5));p.vy=lerp(p.vy||0,dy/l*v,Math.min(1,dt*5));p.x=clamp(p.x+p.vx*dt,0,N-1);p.y=clamp(p.y+p.vy*dt,0,N-1)},
   price(k){const [,,c,max]=GROW[k],n=this.up(k);return n>=max?Infinity:Math.round(c*Math.pow(1.42,n)/50)*50},
@@ -1363,7 +1377,7 @@ const HO={
   },
   pit(x,p,big){
     const [a,b]=K.iso(p.x,p.y),rx=p.R*TW*.707,ry=rx/2,col=p.me?'#5a3b1f':p.c;
-    x.fillStyle=p.me?'#c79a62':mix(p.c,'#ffffff',.45);x.beginPath();x.ellipse(a,b,rx+4,ry+3,0,0,TAU);x.fill();x.fillStyle=col;x.beginPath();x.ellipse(a,b,rx+1.6,ry+1.2,0,0,TAU);x.fill();
+    x.fillStyle=p.me?'#c79a62':mix(p.c,'#ffffff',.45);x.beginPath();x.ellipse(a,b,rx+1.6,ry+1.1,0,0,TAU);x.fill();x.fillStyle=col;x.beginPath();x.ellipse(a,b,rx+.7,ry+.5,0,0,TAU);x.fill();
     x.save();x.beginPath();x.ellipse(a,b,rx,ry,0,0,TAU);x.clip();const g=x.createLinearGradient(0,b-ry,0,b+ry*.5);g.addColorStop(0,p.me?'#a9743f':mix(p.c,'#3b2a4a',.25));g.addColorStop(1,'#1c1220');x.fillStyle=g;x.fillRect(a-rx,b-ry,rx*2,ry*2);
     x.fillStyle='#00000030';for(let i=1;i<4;i++){x.beginPath();x.ellipse(a,b+rx*.1*i,rx,ry,0,0,TAU);x.fill()}x.fillStyle='#120b16';x.beginPath();x.ellipse(a,b+rx*.42,rx*.98,ry,0,0,TAU);x.fill();x.restore();
   },
@@ -1381,9 +1395,11 @@ const HO={
     if(this.base){const N=this.w.N,u0=Math.floor((cy-up)/18),u1=Math.ceil((cy+dn)/18),v0=Math.floor((cx-vw)/36),v1=Math.ceil((cx+vw)/36);for(let u=u0;u<=u1;u++)for(let v=v0;v<=v1;v++){if((u+v)&1)continue;const i=(u+v)/2,j=(u-v)/2,far=Math.max(-i,-j,i-N+1,j-N+1);if(far<1.5||hash(i*211+j+9000,this.w.seed)>(far<3?.55:.9))continue;vis.push([u*18,v*36,{t:this.P.nature('tree',Math.floor(hash(i*211+j+9000,3)*6))}])}}
     vis.sort((a,b)=>a[0]-b[0]);const me=holes.find(p=>p.me),[ma,mb]=me?K.iso(me.x,me.y):[0,0],mr=me?me.R*TW*.707:0; // things in front of your hole turn see-through
     for(const[b,a,o]of vis){if(o.t){x.drawImage(o.t.c,a-o.t.w/2,b-o.t.oy,o.t.w,o.t.h);continue}const s=this.look(o);
-      if(o.fall){const f=o.fall,p=f.h,t=f.t,[u,v]=K.iso(p.x,p.y),rx=p.R*TW*.707,q=Math.min(1,t*1.6),X=lerp(a,u,q*.75),Y=lerp(b,v,q*.75);x.save();x.beginPath();x.rect(u-2000,v-3000,4000,3000);x.ellipse(u,v,rx,rx/2,0,0,Math.PI);x.clip();x.translate(X,Y+t*t*(s.oy+rx*.7));x.rotate(f.a*Math.min(1,t*1.4)*.5);x.scale(1-t*.12,1-t*.12);this.thing(x,o,0,0,s);x.restore();continue}
-      let X=a,Y=b;if(o.shake&&!calm)X+=Math.sin(this.now*38+o.i)*1.1;if((o.k==='folk'||o.k==='hen')&&!calm)Y-=Math.abs(Math.sin(this.now*(o.run?16:6)+o.i))*(o.run?3:1.4);const hide=o.r>.4&&this.base&&me&&b>mb&&b-mb<s.oy*.8+mr/2&&Math.abs(a-ma)<mr+26;if(hide)x.globalAlpha=.5;this.thing(x,o,X,Y,s);if(hide)x.globalAlpha=1}
-    for(const p of holes){const[a,b]=K.iso(p.x,p.y),rx=p.R*TW*.707;x.globalAlpha=p.me&&p.safe>0&&!calm?.5+.4*Math.sin(this.now*9):.5;x.beginPath();x.ellipse(a,b,rx+2,rx/2+1.5,0,0,TAU);if(p.me){x.strokeStyle='#3b220f';x.lineWidth=4/z;x.stroke()}x.strokeStyle=p.me?'#fff3da':p.c;x.lineWidth=(p.me?2.2:2.6)/z;x.stroke();x.globalAlpha=1}
+      const f=o.fall||(o.z>.4||Math.abs(o.f||0)>.01?o:null);
+      if(f){const p=o.fall?f.h:me,[u,v]=p?K.iso(p.x,p.y):[a,b],rx=p?p.R*TW*.707:0,lo=Math.min(v,b);x.save();x.beginPath();x.rect(a-400,lo-600,800,600);if(p){x.moveTo(u+rx,v);x.ellipse(u,v,rx,rx/2,0,0,TAU)}if(!o.fall){const q=o.r*TW*.707+3;x.moveTo(a+q,b);x.ellipse(a,b,q,q/2,0,0,TAU)}x.clip();
+        x.translate(a,b+f.z);x.rotate(f.f*(f.ax||0));x.scale(1,1-Math.min(.45,Math.abs(f.f*(f.ay||0))*.4));this.thing(x,o,0,0,s);x.restore();continue}
+      let X=a,Y=b;if((o.k==='folk'||o.k==='hen')&&!calm)Y-=Math.abs(Math.sin(this.now*(o.run?16:6)+o.i))*(o.run?3:1.4);const hide=o.r>.25&&this.base&&me&&b>mb&&b-mb<s.oy*.8+mr/2&&Math.abs(a-ma)<mr+26;if(hide)x.globalAlpha=.5;this.thing(x,o,X,Y,s);if(hide)x.globalAlpha=1}
+    for(const p of holes){const[a,b]=K.iso(p.x,p.y),rx=p.R*TW*.707;x.globalAlpha=p.me&&p.safe>0&&!calm?.5+.4*Math.sin(this.now*9):.5;x.beginPath();x.ellipse(a,b,rx+.8,rx/2+.6,0,0,TAU);if(p.me){x.strokeStyle='#3b220f';x.lineWidth=3.4/z;x.stroke()}x.strokeStyle=p.me?'#fff3da':p.c;x.lineWidth=(p.me?1.8:2.4)/z;x.stroke();x.globalAlpha=1}
     x.restore();
   },
   draw(x){
@@ -1391,8 +1407,8 @@ const HO={
     const X=a=>(a-this.cx)*this.z+W/2,Y=b=>(b-this.cy)*this.z+H*mid,say=(s,a,b,f)=>{x.font=f;x.strokeStyle='#3b220f';x.lineWidth=5;x.strokeText(s,a,b);x.fillStyle='#fff3da';x.fillText(s,a,b)};x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';
     for(const p of this.pits)if(!p.dead){const[a,b]=K.iso(p.x,p.y);say(p.n,X(a),Y(b)+p.R*TW*.36*this.z+13,'800 14px '+KF)}
     for(const p of this.pops){const[a,b]=K.iso(p.x,p.y);x.globalAlpha=Math.min(1,p.l*2);say(p.s,p.big?W/2:X(a),Y(b)-(p.big?this.h.R*TW*.5*this.z+52:24)-(1.4-p.l)*24,'800 '+(p.big?18:16)+'px '+KF)}x.globalAlpha=1;
-    // point the way: to the castle once it fits, then to whatever is left
-    let to=null;const k=w.things[0];if(!k.gone&&k.r<=this.h.R*FIT)to=k;else if(this.share()>.85){let d=1e9;for(const o of w.things)if(!o.gone&&o.r<=this.h.R*FIT){const q=Math.hypot(o.x-this.h.x,o.y-this.h.y);if(q<d){d=q;to=o}}}
+    // at the very end, point the way to whatever is left
+    let to=null;if(this.won&&this.share()>.85){let d=1e9;for(const o of w.things)if(!o.gone&&o.r<=this.h.R){const q=Math.hypot(o.x-this.h.x,o.y-this.h.y);if(q<d){d=q;to=o}}}
     if(to){const[a,b]=K.iso(to.x,to.y),px=X(a),py=Y(b);if(px<20||px>W-20||py<ST+60||py>H-90){const dx=px-W/2,dy=py-H*mid,q=Math.min((W/2-30)/Math.abs(dx||1),(H*.33)/Math.abs(dy||1));x.save();x.translate(W/2+dx*q,H*mid+dy*q);x.rotate(Math.atan2(dy,dx));x.fillStyle='#fff3da';x.strokeStyle='#3b220f';x.lineWidth=5;x.beginPath();x.moveTo(15,0);x.lineTo(-9,-12);x.lineTo(-4,0);x.lineTo(-9,12);x.closePath();x.stroke();x.fill();x.restore()}}
     const s=this.stick;if(s){x.strokeStyle='#fff3da66';x.lineWidth=2.5;x.beginPath();x.arc(s.x,s.y,54,0,TAU);x.stroke();x.fillStyle='#fff3da88';disc(x,s.px,s.py,19)}
   },
@@ -1400,7 +1416,7 @@ const HO={
     const P=this.P,keep=['season','land','field','occ','graze','d','art','now'].map(n=>[n,P[n]]),base=this.base,now=this.now,z=Math.max(1,h/215);this.base=null;this.now=1.3;P.now=0;P.art=new Map();P.season=0;P.land=new Map();P.field=new Map();P.occ=new Map();P.graze=null;P.d={seed:4,path:{},cut:{},b:[],rank:3};
     for(let j=-3;j<15;j++)for(let i=-3;i<15;i++)P.land.set(P.key(i,j),'grass');for(let i=-3;i<15;i++){P.d.path[P.key(i,8)]=1;P.d.path[P.key(3,i)]=1;P.d.path[P.key(9,i)]=1}
     const me={x:6.1,y:5.9,R:1.05,me:1},T=[['house3',5,3,1],['house2',4,4,2],['mill',7,3.2,0],['house1',4,7,0],['chapel',8,4.6,0],['house2',2,6,1],['house4',7.2,1.6,1],['house2',10,5.4,0],['tavern',10,3,0],['house1',10,7,2],['house3',2,3.4,2],['tree',7.8,6.9,1],['tree',8.3,7.2,0],['sheep',5.4,7.4,0],['sheep',6.2,7.3,0],['folk',7.4,7.7,0],['folk',5,8,2],['folk',8.6,6,4],['barrel',7.6,5.1,0],['crate',4.8,5.2,0],['hen',7,7.4,0],['cart',4,8.1,0],['tree',11,1.6,3],['tree',1,8.6,1],['hay',2,9.4,0],['tree',6,.4,2],['tree',12,6,1]].map(([k,x,y,v],i)=>({k,x,y,v,i,r:.3}));
-    const f=[['house1',6.45,5.5,2,.38,1],['barrel',5.7,6.2,0,.5,-1],['tree',6.5,6.4,1,.5,1]].map(([k,x,y,v,t,a],i)=>({k,x,y,v,i,r:.3,fall:{h:me,t,a}}));const[cx,cy]=K.iso(6.1,5.5);this.scene(x,w,h,cx,cy,z,.42,T,f,[me]);
+    const f=[['house1',6.45,5.7,2,14,.45],['barrel',5.7,6.2,0,12,-.7],['tree',6.5,6.5,1,16,.5]].map(([k,x,y,v,z,f],i)=>({k,x,y,v,i,r:.3,fall:{h:me,z,f,ax:1,ay:0}}));const[cx,cy]=K.iso(6.1,5.5);this.scene(x,w,h,cx,cy,z,.42,T,f,[me]);
     for(const[n,v]of keep)P[n]=v;this.base=base;this.now=now;
   },
 };
@@ -1415,7 +1431,7 @@ function home(){
   for(const [id,g] of[['pK',K],['pH',HO],['pS',S],['pG',G]]){const c=$(id),r=c.parentNode.getBoundingClientRect();c.width=r.width*DPR;c.height=r.height*DPR;const x=c.getContext('2d');x.scale(DPR,DPR);g.poster(x,r.width,r.height)}
 }
 function open(g){wear(g===S?'S':g===G?'G':g===HO?'H':'K');$('gather').dataset.f='';$('home').hidden=true;$('play').hidden=false;measure();game=g;g.start();last=0}
-/* ---------- Main menu: progress and guide ---------- */
+/* ---------- Progress and guides ---------- */
 const panel=(cls,title,text)=>{const p=$('sheet');p.dataset.t='';p.className=cls;p.innerHTML='<div class="head"><h2></h2><p></p></div><div class="rows"></div><div class="feet"></div>';p.querySelector('h2').textContent=title;const q=p.querySelector('p');q.textContent=text||'';q.hidden=!text;p.hidden=false;return p};
 const plank=(box,t,fn)=>{const b=document.createElement('button');b.textContent=t;b.onclick=fn;box.append(b);return b};
 function progress(){
@@ -1450,25 +1466,32 @@ const GUIDE=[
   ['Work',{b:[['house',12,13,1],['house',13,13,1],['house',15,13,1]],path:span(8,16,12),land:{rock:blob(10,9,3,2)},ghost:['quarry',11,11],at:[12,11.6]},'<p><b>Share nothing.</b> Each tree, rock, field or water tile feeds only one workplace, so spread them out.</p><p><b>Keep the noise away.</b> Woodcutters, quarries, mines, blacksmiths, sawmills and mason\'s yards upset homes within 2 tiles. Those homes turn red as you place one.</p><p><b>But not too far.</b> A workplace needs a home within 6 tiles and a street. Without them it runs at half pace and shows a red mark.</p><p><b>Pair things up.</b> Farms love a windmill, and all work loves a blacksmith.</p><p>After two of the same building, each one costs more, so a good spot beats an extra building.</p>'],
   ['The kingdom',{b:[['keep',11,10],['cathedral',14,10],['house',11,13,4],['house',13,13,3],['granary',9,10],['farm',15,14]],path:span(8,16,12),at:[12.5,12],rank:4,t:800,z:1.1},'<p>Farms bring in double in <b>autumn</b> and rest in <b>winter</b>, when homes also burn wood. A granary keeps you fed.</p><p>A royal city with a <b>cathedral</b> earns a royal charter. That opens new towns on the map and gives every town a new building.</p><p>Only the town you are in does any work. The others wait as you left them, though royal towns send you goods while you play.</p><p>Finished goals earn <b>renown</b>. Spend it at the council, on the kingdom map, for lasting help everywhere.</p><p><b>A good start:</b> homes and a well by the castle, then a woodcutter in the trees 3 to 6 tiles away, and a farm on open grass.</p>'],
 ];
+const GUIDE_H=[
+  ['How to play',HO,'<p>Put your thumb down anywhere and drag. The hole follows and stops when you let go.</p><p>Move under things and they fall in. Each one makes you a little bigger.</p><p>If something is too big it dips and gets stuck, then slides back out as you move on. Come back for it later.</p><p>Start with hens and barrels, then trees, houses and the castle. There is no clock and you cannot lose.</p>'],
+  ['Towns',{b:[['keep',11,10],['house',13,13,4],['house',11,13,3],['house',15,12,2],['tower',9,12],['chapel',14,10]],path:span(8,16,12),at:[12.3,11.8],rank:4,z:1.05},'<p>Swallow the castle to win the town. Move on, or stay and eat the rest.</p><table><tr><td>1 star</td><td>The castle</td></tr><tr><td>1 star</td><td>All three orders</td></tr><tr><td>1 star</td><td>95% of the town</td></tr></table><p><b>Other holes</b> eat the town too. Swallow the ones smaller than you for coin. A much bigger one can shrink you a little.</p><p><b>Coin</b> buys upgrades between towns.</p>'],
+];
+const GUIDE_S=[['How to play',S,'<p>Your comet circles a planet. <b>Tap</b> to let go, and it flies straight on from there.</p><p>Land on the next planet up to keep climbing. Pick up stardust on the way.</p><p>Let go within one and a half laps and your <b>flow</b> grows, up to 9. Each new planet pays that much stardust.</p><p>If you miss, you drift back to the last planet. You only lose your flow.</p>']];
+const GUIDE_G=[['How to play',G,'<p>Drag to aim, then let go to send your lights. They bounce around and crack the glass.</p><p>The number on a pane is how many hits it needs. Hit a small light to add it to your lights.</p><p>After every volley the glass moves down a row and new panes arrive. If a pane reaches the bottom, the game ends.</p><p>Every fifth night you choose a gift to keep for the rest of the game.</p><p>Lights that slip above the glass hit far more of it.</p>']];
+const pages=()=>game===HO?GUIDE_H:game===S?GUIDE_S:game===G?GUIDE_G:GUIDE;
 function guide(i=0){
-  const [t,o,text]=GUIDE[i],p=panel('guide',t),rows=p.querySelector('.rows'),feet=p.querySelector('.feet'),c=document.createElement('canvas');rows.innerHTML=text;rows.prepend(c);
-  const w=c.clientWidth,h=c.clientHeight,x=c.getContext('2d');c.width=w*DPR;c.height=h*DPR;x.scale(DPR,DPR);K.snap(x,w,h,o);
-  plank(feet,i?'Back':'Close',()=>i?guide(i-1):p.hidden=true);const n=document.createElement('span');n.textContent=i+1+' of '+GUIDE.length;feet.append(n);plank(feet,i<GUIDE.length-1?'Next':'Done',()=>i<GUIDE.length-1?guide(i+1):p.hidden=true);
+  const GUIDE=pages(),[t,o,text]=GUIDE[i],p=panel('guide',t),rows=p.querySelector('.rows'),feet=p.querySelector('.feet'),c=document.createElement('canvas');rows.innerHTML=text;rows.prepend(c);
+  const w=c.clientWidth,h=c.clientHeight,x=c.getContext('2d');c.width=w*DPR;c.height=h*DPR;x.scale(DPR,DPR);o.poster?o.poster(x,w,h):K.snap(x,w,h,o);
+  if(GUIDE.length>1){plank(feet,i?'Back':'Close',()=>i?guide(i-1):p.hidden=true);const n=document.createElement('span');n.textContent=i+1+' of '+GUIDE.length;feet.append(n)}plank(feet,i<GUIDE.length-1?'Next':'Done',()=>i<GUIDE.length-1?guide(i+1):p.hidden=true);
 }
 let last=0;
 function frame(t){
   requestAnimationFrame(frame);if(!game)return;
   const dt=last?Math.min((t-last)/1000,.034):.016;last=t;
-  game.update(dt);if(!game)return;ctx.setTransform(DPR,0,0,DPR,0,0);game.draw(ctx);
+  if(game!==S||$('sheet').hidden)game.update(dt);if(!game)return;ctx.setTransform(DPR,0,0,DPR,0,0);game.draw(ctx);
 }
 const at=ev=>{const r=cv.getBoundingClientRect();return[ev.clientX-r.left,ev.clientY-r.top]};
 let held=false;
-cv.addEventListener('pointerdown',ev=>{ev.preventDefault();if(game===S)S.tap();else if(game===K)K.down(ev);else if(game===HO)HO.down(...at(ev));else if(game===G){held=true;G.aim(...at(ev))}});
+cv.addEventListener('pointerdown',ev=>{ev.preventDefault();if(game===S){if($('sheet').hidden)S.tap()}else if(game===K)K.down(ev);else if(game===HO)HO.down(...at(ev));else if(game===G){held=true;G.aim(...at(ev))}});
 addEventListener('pointermove',ev=>{if(game===K)K.drag(ev);if(game===HO)HO.drag(...at(ev));if(held&&game===G)G.aim(...at(ev))});
 addEventListener('pointerup',ev=>{if(game===K)K.up(ev);if(game===HO)HO.lift();if(held&&game===G)G.fire();held=false});
 addEventListener('pointercancel',ev=>{K.fingers?.delete(ev.pointerId);HO.lift();held=false;G.ang=null});
 document.addEventListener('touchmove',ev=>{if(!ev.target.closest?.('#shelf,.rows'))ev.preventDefault()},{passive:false});
-$('goS').onclick=()=>open(S);$('goG').onclick=()=>open(G);$('goK').onclick=()=>open(K);$('goH').onclick=()=>open(HO);$('alt').onclick=()=>K.other();$('realm').onclick=()=>{if($('sheet').hidden)K.openMap()};$('credits').onclick=()=>G.sheet('Credits','Everything else is drawn in code.',[['Icons','By Lorc, Delapouite, Caro Asercion and sbed at game-icons.net, CC BY 3.0, recoloured',()=>{},true],['Lettering','Nunito by Vernon Adams, Cyreal and Jacques Le Bailly, and Almendra by Ana Sanfelippo, SIL Open Font License',()=>{},true],['Wood and parchment','UI pack RPG extension by Kenney, CC0',()=>{},true],['Close','',()=>{}]]);$('guide').onclick=()=>guide();$('progress').onclick=progress;$('shut').onclick=()=>K.back();$('back').onclick=()=>{if($('sheet').hidden&&!(game===K&&K.back()))home()};$('gather').onclick=()=>{if(game===K)K.button();else if(game===HO)HO.button();else if(G.mode==='volley')G.settle()};
+$('goS').onclick=()=>open(S);$('goG').onclick=()=>open(G);$('goK').onclick=()=>open(K);$('goH').onclick=()=>open(HO);$('alt').onclick=()=>K.other();$('realm').onclick=()=>{if($('sheet').hidden)K.openMap()};$('credits').onclick=()=>G.sheet('Credits','Everything else is drawn in code.',[['Icons','By Lorc, Delapouite, Caro Asercion and sbed at game-icons.net, CC BY 3.0, recoloured',()=>{},true],['Lettering','Nunito by Vernon Adams, Cyreal and Jacques Le Bailly, and Almendra by Ana Sanfelippo, SIL Open Font License',()=>{},true],['Wood and parchment','UI pack RPG extension by Kenney, CC0',()=>{},true],['Close','',()=>{}]]);$('help').onclick=()=>{if($('sheet').hidden){HO.lift();guide()}};$('progress').onclick=progress;$('shut').onclick=()=>K.back();$('back').onclick=()=>{if($('sheet').hidden&&!(game===K&&K.back()))home()};$('gather').onclick=()=>{if(game===K)K.button();else if(game===HO)HO.button();else if(G.mode==='volley')G.settle()};
 let size='';addEventListener('resize',()=>{const s=innerWidth+'x'+innerHeight;if(s===size||document.activeElement?.tagName==='INPUT')return;size=s;if(!game)return home();measure();if(game===G)G.layout();});
 measure();home();requestAnimationFrame(frame);
 Promise.all(['700 16px Nunito','800 16px Nunito'].map(f=>document.fonts.load(f))).catch(()=>{});
