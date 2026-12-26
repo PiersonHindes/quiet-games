@@ -67,7 +67,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:12p
 .on{opacity:1!important}
 
 /* Kingsbrook: wood and parchment */
-[data-g=K]{--low:max(calc(var(--sb) - 8px),8px);--cream:#fff3da;--bark:#4b2f17;--rust:#8a4b1c}
+:is([data-g=K],[data-g=home]){--low:max(calc(var(--sb) - 8px),8px);--cream:#fff3da;--bark:#4b2f17;--rust:#8a4b1c}
 [data-g=K] #play{text-shadow:none;color:var(--cream)}
 [data-g=K] #play .ico{filter:none}
 [data-g=K] #hud{display:none}
@@ -79,7 +79,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:12p
 #stock .ico{width:15px;height:15px;margin:0;color:#f0c98a}
 #goal{text-wrap:balance;text-align:center;border:9px solid;border-image:var(--paper) 14 fill/9px;padding:0 5px;max-width:350px;color:var(--bark);font-size:16px;font-weight:800;line-height:1.2}
 #goal:empty{display:none}
-[data-g=K] :is(#dock button,.foot),#kinds button{border:10px solid;border-image:var(--plank) 10 fill/10px;color:var(--cream);font:700 19px/1 Almendra,serif;text-shadow:0 2px 0 #3b220f;text-align:center;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:3px;border-radius:0;background:none}
+:is([data-g=K],[data-g=home]) :is(#dock button,.foot),#kinds button{border:10px solid;border-image:var(--plank) 10 fill/10px;color:var(--cream);font:700 19px/1 Almendra,serif;text-shadow:0 2px 0 #3b220f;text-align:center;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:3px;border-radius:0;background:none}
 [data-g=K] #dock{padding:0 6px;gap:4px;align-items:flex-end}
 [data-g=K] #dock button{border-width:10px 5px;border-image-width:10px;font-size:18px;height:56px;width:auto;margin:0;flex:1;flex-direction:column}
 [data-g=K] #dock #back{position:fixed;top:calc(var(--st) + 2px);right:max(4px,calc(50vw - 246px));width:42px;height:27px;border:7px solid;border-image:var(--wood) 16 fill/7px}
@@ -90,16 +90,16 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:12p
 [data-g=K] #dock .ico{width:20px;height:20px;margin:0}
 [data-g=K] #dock button.say{border-image-source:var(--sand);color:var(--bark);text-shadow:none}
 [data-g=K] #dock button.off{border-image-source:var(--plank);color:var(--cream);text-shadow:0 2px 0 #3b220f}
-[data-g=K] :is(#dock button,.foot):active,#kinds button:active{transform:translateY(2px)}
-[data-g=K] :is(#dock button,.foot):disabled{opacity:1;color:#ffffff8c;text-shadow:none}
+:is([data-g=K],[data-g=home]) :is(#dock button,.foot):active,#kinds button:active{transform:translateY(2px)}
+:is([data-g=K],[data-g=home]) :is(#dock button,.foot):disabled{opacity:1;color:#ffffff8c;text-shadow:none}
 [data-g=K] button:focus-visible{outline-color:#ffd76e;border-radius:4px}
 #tabs{display:flex;gap:3px;flex:3.3}
 #dock #tabs button{font-size:16px;border-width:8px 5px;border-image-width:8px}
 #dock #tabs button.on,#kinds button.on{border-image-source:var(--slate)}
-#shelf,#surf,[data-g=K] #sheet{position:absolute;left:6px;right:6px;border:16px solid;border-image:var(--wood) 16 fill/16px;color:var(--cream)}
+#shelf,#surf,:is([data-g=K],[data-g=home]) #sheet{position:absolute;left:6px;right:6px;border:16px solid;border-image:var(--wood) 16 fill/16px;color:var(--cream)}
 #shelf{bottom:var(--low);height:min(62%,560px);display:flex;flex-direction:column}
 #shelf header{display:flex;justify-content:space-between;align-items:center;margin:-8px -8px 4px 4px}
-#shelf h2,[data-g=K] .head h2{margin:0;font:700 32px/1.05 Almendra,serif;text-shadow:0 2px 0 var(--bark)}
+#shelf h2,:is([data-g=K],[data-g=home]) .head h2{margin:0;font:700 32px/1.05 Almendra,serif;text-shadow:0 2px 0 var(--bark)}
 #shut{width:44px;height:44px;display:grid;place-items:center}
 #shut .ico{width:22px;height:22px;margin:0}
 #kinds{display:flex;gap:3px;margin:0 -5px 5px}
@@ -138,26 +138,50 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:12p
 .two .rows{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:max-content;padding:0 10px}
 .two .rows button{padding:9px 14px;align-items:flex-start;font-size:16px;line-height:1.25}
 .two .rows b{font-size:18px}
-[data-g=K] #sheet{inset:auto 6px var(--low);max-height:calc(100% - var(--st) - 38px);background:none;padding:0}
-[data-g=K] .head{padding:0 4px 8px}
-[data-g=K] .head p{font-size:16px;line-height:1.3;margin-top:4px}
-[data-g=K] .rows{margin:0 -7px;border:12px solid;border-image:var(--paper) 14 fill/12px;color:var(--bark);scrollbar-width:none;padding:0}
-[data-g=K] .rows:empty{display:none}
-[data-g=K] .rows button{padding:8px 4px;gap:12px;min-height:56px;line-height:1.25;font-size:16px}
-[data-g=K] .rows b{font-size:18px}
-[data-g=K] .rows .ico{color:var(--rust)}
-[data-g=K] .rows button>.ico{width:28px;height:28px}
-[data-g=K] .rows button:active{background:#8a4b1c33}
-[data-g=K] .rows button:disabled{color:#4b2f17d9}
-[data-g=K] .bar{background:#4b2f1740}
-[data-g=K] .bar u{background:#4f7a35}
-[data-g=K] .two .rows button{padding:8px 5px;font-size:15px}
-[data-g=K] .two .rows b{font-size:17px}
-[data-g=K] .foot{margin:7px -5px -5px;width:auto;height:50px;flex:none;font-size:20px;gap:8px}
-[data-g=K] .foot .ico{width:18px;height:18px;margin:0}
+:is([data-g=K],[data-g=home]) #sheet{inset:auto 6px var(--low);max-height:calc(100% - var(--st) - 38px);background:none;padding:0}
+:is([data-g=K],[data-g=home]) .head{padding:0 4px 8px}
+:is([data-g=K],[data-g=home]) .head p{font-size:16px;line-height:1.3;margin-top:4px}
+:is([data-g=K],[data-g=home]) .rows{margin:0 -7px;border:12px solid;border-image:var(--paper) 14 fill/12px;color:var(--bark);scrollbar-width:none;padding:0}
+:is([data-g=K],[data-g=home]) .rows:empty{display:none}
+:is([data-g=K],[data-g=home]) .rows button{padding:8px 4px;gap:12px;min-height:56px;line-height:1.25;font-size:16px}
+:is([data-g=K],[data-g=home]) .rows b{font-size:18px}
+:is([data-g=K],[data-g=home]) .rows .ico{color:var(--rust)}
+:is([data-g=K],[data-g=home]) .rows button>.ico{width:28px;height:28px}
+:is([data-g=K],[data-g=home]) .rows button:active{background:#8a4b1c33}
+:is([data-g=K],[data-g=home]) .rows button:disabled{color:#4b2f17d9}
+:is([data-g=K],[data-g=home]) .bar{background:#4b2f1740}
+:is([data-g=K],[data-g=home]) .bar u{background:#4f7a35}
+:is([data-g=K],[data-g=home]) .two .rows button{padding:8px 5px;font-size:15px}
+:is([data-g=K],[data-g=home]) .two .rows b{font-size:17px}
+:is([data-g=K],[data-g=home]) .foot{margin:7px -5px -5px;width:auto;height:50px;flex:none;font-size:20px;gap:8px}
+:is([data-g=K],[data-g=home]) .foot .ico{width:18px;height:18px;margin:0}
 #goK b{font:700 50px/1 Almendra,serif}
 @media(prefers-reduced-motion:no-preference){#sheet>*{animation:rise .18s ease-out}@keyframes rise{from{transform:translateY(16px);opacity:0}}}
 @media(max-height:700px){.rows button{min-height:52px;padding-block:6px}#goK b{font-size:42px}}
+#app:has(#sheet:not([hidden])) #home{pointer-events:none;filter:brightness(.6)}
+#more{position:absolute;z-index:1;top:calc(var(--st) + 6px);left:6px;display:flex;gap:4px}
+#more button,.feet button,.step{border:9px solid;border-image:var(--plank) 10 fill/9px;color:#fff3da;font:700 20px/1 Almendra,serif;text-shadow:0 2px 0 #3b220f;text-align:center;white-space:nowrap;height:44px;padding:0 5px}
+#more button:active,.feet button:active,.step:active{transform:translateY(2px)}
+.feet{display:flex;gap:3px;margin:7px -5px -5px;flex:none;align-items:center}
+.feet button{flex:1;height:50px;padding:0}
+.feet button:last-child{border-image-source:var(--slate)}
+.feet span{flex:.7;text-align:center;font-weight:800}
+.field{display:flex;align-items:center;gap:4px;padding:3px 0 3px 4px;font-weight:800}
+.field label{flex:1;font-size:17px}
+.rows .field .step{width:46px;min-height:44px;padding:0;display:block;font-size:24px}
+.field input{width:92px;height:44px;border:0;border-radius:6px;background:#fff6e0;color:#4b2f17;font:800 18px Nunito,sans-serif;text-align:center;-webkit-user-select:text;user-select:text;outline-offset:0}
+.field input:focus{outline:3px solid #8a4b1c}
+#sheet.high{bottom:auto!important;top:calc(var(--st) + 6px)!important;max-height:calc(100% - var(--st) - 20px)!important}
+#sheet.guide{height:calc(100% - var(--st) - 56px)}
+#sheet.guide .rows{flex:1;padding:0 2px}
+.guide canvas{display:block;width:100%;height:190px;border-radius:6px;margin:0 0 8px}
+.guide .rows p{margin:0 0 9px;font-size:17px;line-height:1.35}
+.guide .rows b{display:inline;font-size:inherit}
+.guide table{width:100%;border-collapse:collapse;margin:0 0 9px;font-size:16px;line-height:1.25}
+.guide td{padding:5px 0;border-top:1px solid #4b2f1740;vertical-align:top}
+.guide td:first-child{font-weight:800;padding-right:10px;white-space:nowrap}
+.guide td:last-child:not(:first-child){font-weight:700}
+@media(max-height:700px){.guide canvas{height:150px}}
 </style>
 </head>
 <body>
@@ -180,6 +204,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:12p
     <button id="goK"><canvas id="pK"></canvas><span><b>Kingsbrook</b><i id="infoK"></i></span></button>
     <button id="goS"><canvas id="pS"></canvas><span><b>Slingshot</b><i id="infoS"></i></span></button>
     <button id="goG"><canvas id="pG"></canvas><span><b>Glasshouse</b><i id="infoG"></i></span></button>
+    <div id="more"><button id="guide">Guide</button><button id="progress">Progress</button></div>
     <button id="credits">Credits</button>
   </div>
   <div id="sheet" hidden></div>
@@ -437,7 +462,7 @@ const G={
     const s=$('sheet'),same=s.dataset.t===h,top=this.top||0;this.top=0;s.dataset.t=h;s.className=two?'two':'';s.innerHTML='<div class="head"><h2></h2><p></p></div><div class="rows"></div>';
     const rows=s.lastChild;s.querySelector('h2').textContent=h;const say=s.querySelector('p');rich(say,p);say.hidden=!p;
     opts.forEach(([t,d,fn,off],i)=>{const q=document.createElement('button'),end=i===opts.length-1&&!d;q.disabled=!!off;q.onclick=()=>{this.top=rows.scrollTop;s.hidden=true;fn()};
-      if(end){q.className=game===K?'foot':'foot round';face(q,game===K?'':i?'close':'check',t);s.append(q);return}
+      if(end){q.className=game!==G?'foot':'foot round';face(q,game!==G?'':i?'close':'check',t);s.append(q);return}
       const k=game===K&&(ROWS.find(([re])=>re.test(t))?.[1]||(/Reward|^Done/.test(d)?(off?'crown':'check'):h==='A new law'?'law':off?'':'person')),m=/^(\d+) of (\d+)\. /.exec(d||'');
       q.innerHTML=(k&&!two?ico(k):'')+'<span><b></b>'+(m?'<span class="bar"><u style="width:'+Math.min(100,m[1]/m[2]*100)+'%"></u></span>':'')+'<span></span></span>';q.querySelector('b').textContent=t;rich(q.lastChild.lastChild,m?m[1]+' of '+m[2]+'. '+d.slice(m[0].length):d||'');rows.append(q)});
     s.hidden=false;rows.scrollTop=same?top:0;
@@ -547,11 +572,12 @@ const G={
 const TW=72, TH=36, MAP=24, RIM=6, KF='Nunito,system-ui,sans-serif';
 const RES={c:['coin','#ffcf4a'],w:['wood','#b67a45'],s:['stone','#b9bcc4'],f:['food','#8cc152'],i:['iron','#e08a5a']};
 const RANKS=['Hamlet','Village','Town','City','Royal city'];
-const RAISE=[{p:16,c:60,w:70},{p:60,c:250,w:150,s:90},{p:150,c:800,w:350,s:350,i:60},{p:300,c:2200,w:500,s:650,i:250}];
+// h: how many homes must have reached which size
+const RAISE=[{p:30,h:[1,3],c:120,w:140},{p:80,h:[1,10],c:600,w:260,s:180},{p:180,h:[2,12],c:1800,w:450,s:450,i:100},{p:360,h:[4,8],c:4200,w:600,s:750,i:300}];
 // Makers earn from the land around them. Services reach homes within r tiles.
 const TOWN={
   house:{n:'Home',rank:0,cost:{w:10},d:'People live here'},
-  wood:{n:'Woodcutter',rank:0,cost:{c:5,w:8},jobs:2,make:'w',near:'tree',r:2,per:3,max:8,d:'Best beside lots of trees'},
+  wood:{n:'Woodcutter',rank:0,cost:{c:5,w:8},jobs:2,make:'w',near:'tree',r:2,per:3,max:8,d:'Noisy. Best beside lots of trees'},
   farm:{n:'Farm',rank:0,cost:{c:10,w:12},jobs:3,make:'f',near:'field',r:1,per:2.6,max:8,d:'Needs open grass all round'},
   well:{n:'Well',rank:0,cost:{c:12,w:5},svc:'well',r:3,d:'Homes nearby can grow'},
   path:{n:'Street',rank:0,cost:{c:1},d:'Lay, repave or remove streets'},
@@ -560,26 +586,26 @@ const TOWN={
   granary:{n:'Granary',rank:1,cost:{c:30,w:35,s:10},jobs:1,d:'Holds 350 more food for winter'},
   store:{n:'Storehouse',rank:0,cost:{c:15,w:25},jobs:1,d:'Holds 200 more of each good'},
   fish:{n:'Fisher',rank:1,cost:{c:15,w:15},jobs:2,make:'f',near:'water',r:2,per:2.2,max:8,d:'Best beside the river'},
-  quarry:{n:'Quarry',rank:1,cost:{c:20,w:20},jobs:3,make:'s',near:'rock',r:2,per:4,max:5,d:'Must be near grey rocks'},
+  quarry:{n:'Quarry',rank:1,cost:{c:20,w:20},jobs:3,make:'s',near:'rock',r:2,per:4,max:5,d:'Noisy. Must be near grey rocks'},
   market:{n:'Market',rank:1,cost:{c:50,w:30,s:10},jobs:2,svc:'market',r:4,coin:8,d:'Homes want one nearby'},
   chapel:{n:'Chapel',rank:1,cost:{c:40,w:30,s:20},jobs:1,svc:'chapel',r:4,d:'Homes want one nearby'},
   mill:{n:'Windmill',rank:2,cost:{c:60,w:40,s:25},jobs:2,r:3,d:'Farms nearby grow half as much again'},
   tavern:{n:'Tavern',rank:2,cost:{c:70,w:45,s:20},jobs:2,svc:'tavern',r:4,coin:6,d:'Townhouses want one nearby'},
-  garden:{n:'Garden',rank:2,cost:{c:40,w:10,s:5},svc:'garden',r:3,d:'Townhouses want one nearby'},
-  iron:{n:'Iron mine',rank:2,cost:{c:80,w:40,s:25},jobs:3,make:'i',near:'ore',r:2,per:3.5,max:4,d:'Must be near rusty rocks'},
+  garden:{n:'Garden',rank:2,cost:{c:40,w:10,s:5},svc:'garden',r:3,d:'Adds charm. Townhouses want one'},
+  iron:{n:'Iron mine',rank:2,cost:{c:80,w:40,s:25},jobs:3,make:'i',near:'ore',r:2,per:3.5,max:4,d:'Noisy. Must be near rusty rocks'},
   dock:{n:'Trading dock',rank:2,cost:{c:80,w:60,s:20},jobs:3,shore:1,coin:5,d:'Buy and sell goods by boat'},
-  statue:{n:'Statue',rank:2,cost:{c:60,s:30},r:3,d:'Homes nearby pay a quarter more'},
+  statue:{n:'Statue',rank:2,cost:{c:60,s:30},r:3,d:'Adds charm, and homes nearby pay more'},
   wall:{n:'Wall',rank:2,cost:{c:2,s:4},svc:'guard',r:2,d:'Joins up, and guards homes close by'},
   tower:{n:'Watchtower',rank:2,cost:{c:50,w:10,s:40},jobs:1,svc:'guard',r:5,d:'Guards homes nearby'},
-  smith:{n:'Blacksmith',rank:3,cost:{c:120,w:40,s:50,i:25},jobs:3,r:4,coin:10,d:'Work nearby goes 40% faster'},
+  smith:{n:'Blacksmith',rank:3,cost:{c:120,w:40,s:50,i:25},jobs:3,r:4,coin:10,d:'Noisy. Work nearby goes 40% faster'},
   abbey:{n:'Abbey',rank:3,cost:{c:220,w:70,s:120,i:20},jobs:3,svc:'abbey',r:6,d:'Merchants want one nearby'},
   school:{n:'School',rank:3,cost:{c:200,w:80,s:80},jobs:2,svc:'school',r:5,d:'Noble homes want one nearby'},
   bath:{n:'Bathhouse',rank:3,cost:{c:240,w:40,s:140,i:10},jobs:2,svc:'bath',r:4,d:'Noble homes want one nearby'},
   fair:{n:'Tournament field',rank:4,size:2,one:1,cost:{c:2500,w:500,s:300,i:150},jobs:4,coin:40,d:'Every home pays a quarter more'},
   bakery:{n:'Bakery',gift:'valley',rank:1,cost:{c:60,w:35,s:15},jobs:2,r:3,d:'Homes nearby eat 40% less'},
   vine:{n:'Vineyard',gift:'lakes',rank:2,cost:{c:90,w:40},jobs:3,make:'c',near:'field',r:1,per:2.8,max:8,d:'Turns open grass into good coin'},
-  yard:{n:'Mason\'s yard',gift:'hills',rank:1,cost:{c:80,w:30,s:20},jobs:2,r:3,d:'Quarries and mines nearby bring half as much again'},
-  saw:{n:'Sawmill',gift:'woods',rank:1,cost:{c:70,w:40,s:15},jobs:2,r:3,d:'Woodcutters nearby bring half as much again'},
+  yard:{n:'Mason\'s yard',gift:'hills',rank:1,cost:{c:80,w:30,s:20},jobs:2,r:3,d:'Noisy. Quarries and mines nearby bring half as much again'},
+  saw:{n:'Sawmill',gift:'woods',rank:1,cost:{c:70,w:40,s:15},jobs:2,r:3,d:'Noisy. Woodcutters nearby bring half as much again'},
   bees:{n:'Beekeeper',gift:'plains',rank:1,cost:{c:45,w:20},jobs:1,make:'c',near:'tree',r:2,per:1.5,max:9,d:'Honey money from standing trees'},
   ferry:{n:'Ferry house',gift:'marsh',rank:2,cost:{c:160,w:90,s:30},jobs:2,shore:1,coin:32,d:'Travellers pay to cross the water'},
   mint:{n:'Royal mint',gift:'iron',rank:3,cost:{c:400,w:80,s:150,i:60},jobs:3,coin:85,d:'Strikes coin from 5 iron a minute'},
@@ -590,6 +616,8 @@ const TOWN={
   cathedral:{n:'Cathedral',rank:3,size:2,one:1,cost:{c:900,w:350,s:600,i:150},jobs:5,svc:'chapel',r:9,d:'The wonder of the valley'},
 };
 const HOMES=['Hut','Cottage','Townhouse','Merchant\'s house','Noble house','Mansion'], FOLK=[3,6,10,15,22,32];
+// Charm a home needs around it before it can grow to each size. Noisy work spoils it, and people only walk so far.
+const CHARM=[0,0,2,3,4,6], NOISY=['wood','quarry','iron','smith','saw','yard'], NOISE=2, WALK=6;
 const WANTS=[['well'],['market','chapel'],['tavern','garden'],['guard','abbey'],['school','bath']];
 const SVC={well:'a well',market:'a market',chapel:'a chapel',tavern:'a tavern',garden:'a garden',guard:'a watchtower or wall',abbey:'an abbey',school:'a school',bath:'a bathhouse'};
 // Street surfaces: name, price a tile, colour and edge. 0 is a bridge over water.
@@ -640,7 +668,7 @@ const COUNCIL={
   build:['Royal builders','Everything costs 4% less to build',5,8],
   table:['Kitchen gardens','People eat 5% less',4,6],
   carts:['Supply carts','New towns start with 80 more of everything but iron',3,6],
-  watch:['Trusty stewards','Towns gather for 2 hours longer while you are away',4,6],
+  watch:['Trusty stewards','Every royal town sends 3 more coin and goods a minute',4,6],
   haggle:['Old friends at the docks','Trading prices are 5% better',4,5],
   guild:['Guild halls','Buildings can be improved one level further',25,2],
   favour:['Royal favour','All work goes 2% faster, with no limit',6,999],
@@ -691,71 +719,83 @@ const K={
       d.b.push({k:'house',x:m-1,y:m+2,l:0,g:0,id:d.id++},{k:'house',x:m+2,y:m-1,l:0,g:0,id:d.id++});for(const b of d.b)this.around(b,0,()=>{})}
     this.pops=[];this.fingers=new Map();this.pick=null;this.ghost=null;this.shelf=false;this.walk=[];this.idle=0;this.sec=0;this.held=null;
     [this.x,this.y]=this.iso(m,m);this.calc();
-    let away=null;if(old?.last){const mins=Math.min(240+120*this.perk('watch'),(Date.now()-old.last)/60000);if(mins>2){away={};for(const k in RES){const v=Math.floor(Math.max(0,this.rate[k])*mins*.4),got=k==='c'?v:Math.min(v,Math.max(0,Math.floor(this.room(k)-d.res[k])));if(got>0){d.res[k]+=got;away[k]=got}}}}
-    if(away&&Object.keys(away).length)G.sheet('While you were away','Your people gathered '+priceText(away)+'.',[['Back to work','',()=>{}]]);
-    else if(!old)hint('Tap the hammer to add homes, a woodcutter and a farm');
+    if(!old)hint('Tap Build to add homes, a woodcutter and a farm');
     this.hud();
   },
-  leave(){if(this.d){this.d.last=Date.now();this.s.towns[this.s.at]=this.d;save('kingsbrook',this.s)}},
+  leave(){if(this.d){this.s.towns[this.s.at]=this.d;save('kingsbrook',this.s)}},
   /* ---- working out the town ---- */
   law(k){return this.d.laws.includes(k)},
   num(k){return this.d.b.filter(b=>b.k===k).length},
   homes(l){return this.d.b.filter(b=>b.k==='house'&&b.l>=l).length},
   improved(u){return this.d.b.filter(b=>(b.u||0)>=u).length},
   reach:b=>(TOWN[b.k].r||0)+(b.u||0),
-  cost(k){const o={...TOWN[k].cost};if(k==='cathedral'||k==='fair')for(const q in o)o[q]=Math.ceil(o[q]*this.place.hard/10)*10;if(k==='house'){const n=Math.max(0,this.num('house')-6);o.w=Math.round(10+n*.9);if(n)o.c=n*3}if(o.s&&this.law('mason'))o.s=Math.ceil(o.s*.75);const m=1-.04*this.perk('build');if(k!=='path')for(const q in o)o[q]=Math.ceil(o[q]*m);return o},
+  cost(k){const o={...TOWN[k].cost};if(k==='cathedral'||k==='fair')for(const q in o)o[q]=Math.ceil(o[q]*this.place.hard/10)*10;if(k==='house'){const n=Math.max(0,this.num('house')-6);o.w=Math.round(10+n*.9);if(n)o.c=n*3}if(!['house','path','wall'].includes(k)&&!TOWN[k].one){const n=1+.12*Math.max(0,this.num(k)-2);for(const q in o)o[q]=Math.ceil(o[q]*n)}if(o.s&&this.law('mason'))o.s=Math.ceil(o.s*.75);const m=1-.04*this.perk('build');if(k!=='path')for(const q in o)o[q]=Math.ceil(o[q]*m);return o},
+  moveCost(k){const o={};if(!TOWN[k].one)for(const q in TOWN[k].cost)o[q]=Math.ceil(TOWN[k].cost[q]/4);return o},
   upCost(b){const u=b.u||0,o={c:(70+(TOWN[b.k].cost.c||0)*1.5)*[1,3,7,14][u],w:25+(TOWN[b.k].cost.w||0)*[.8,2,4,7][u],s:[15,90,170,260][u]};if(u)o.i=[0,25,55,95][u];for(const k in o)o[k]=Math.ceil(o[k]*(this.law('craft')?.67:1)/5)*5;return o},
   helped(b,k){return this.d.b.some(o=>o.k===k&&this.near(o,b,this.reach(o)))},
   folk(b){return FOLK[b.l]+(b.l?(this.law('welcome')?2:0)+this.perk('rooms')+(this.helped(b,'hearth')?4:0):0)},
+  charm(b){ // how pleasant this spot is to live on, and why
+    const why=[],put=(n,t)=>{if(n)why.push([n,t])},mine=o=>o.id===b.id;let wet=0,tree=0,homes=0,noise=0,garden=0,statue=0;
+    this.around(b,2,(x,y)=>{const t=this.at(x,y);if(t==='water')wet=1;else if(t==='tree'&&!this.occ.has(this.key(x,y)))tree++});
+    for(const o of this.d.b){if(mine(o)||o.k==='keep')continue;if(o.k==='house'){if(this.near(o,b,1))homes++}else if(NOISY.includes(o.k)){if(this.near(o,b,NOISE))noise++}else if(o.k==='garden'){if(this.near(o,b,this.reach(o)))garden++}else if(o.k==='statue'&&this.near(o,b,3))statue=1}
+    put(Math.min(2,garden)*2,'garden');put(statue*2,'statue');put(wet,'water');put(tree>2?1:0,'trees');
+    put(this.edges(b).some(([x,y])=>{const k=this.key(x,y);return this.d.path[k]>1&&this.land.get(k)!=='water'})?1:0,'paved street');put(-2*Math.min(3,noise),'noise');put(homes>3?-1:0,'crowding');
+    return{n:why.reduce((a,[n])=>a+n,0),why}},
+  hold(b){ // what is keeping a workplace at half pace
+    const o=[];if(TOWN[b.k]?.jobs){if(!this.d.b.some(h=>h.k==='house'&&h.id!==b.id&&this.near(b,h,WALK)))o.push('home');if(!this.served(b,1,1))o.push('street')}return o},
+  half(b){return .5**this.hold(b).length},
   trees(){let n=0;for(let y=0;y<MAP;y++)for(let x=0;x<MAP;x++)if(this.at(x,y)==='tree'&&!this.occ.has(this.key(x,y)))n++;return n},
-  climb(){const q=RAISE[this.d.rank];if(!q)return;const h=this.place.hard,o={p:Math.round(q.p*(1+(h-1)*.35))};for(const k in q)if(k!=='p')o[k]=Math.ceil(q[k]*h/5)*5;return o},
+  climb(){const q=RAISE[this.d.rank];if(!q)return;const h=this.place.hard,o={p:Math.round(q.p*(1+(h-1)*.35))};for(const k in q)if(k==='h')o.h=[q.h[0],Math.round(q.h[1]*(1+(h-1)*.2))];else if(k!=='p')o[k]=Math.ceil(q[k]*h/5)*5;return o},
+  asks(q){return q.p+' people, '+q.h[1]+' '+HOMES[q.h[0]].toLowerCase().replace(/'s house$/,'')+(q.h[0]===3?' houses':'s')+' or better'},
   resting(k){return this.season===3&&(k==='farm'||k==='orchard')},
   tide(k){return k!=='farm'&&k!=='orchard'?1:[1,1,2,this.law('winter')?.5:0][this.season]*(this.place.farm||1)},
   calc(){
     const d=this.d;this.occ=new Map();for(const b of d.b){const n=this.size(b);for(let j=0;j<n;j++)for(let i=0;i<n;i++)this.occ.set(this.key(b.x+i,b.y+j),b)}
-    this.field=new Map();this.pop_=4+d.extra;this.jobs=0;const rate={c:0,w:0,s:0,f:0,i:0};this.season=this.seasonAt(d.t);const deep=this.law('cellar')?1.5:1,trade=this.law('market')?2:1,fair=this.num('fair')?1.25:1;this.cap=250+150*this.perk('barns');this.barn=0;let saved=0;const minted=d.res.i>0,wise=1+.08*Math.min(3,this.num('library')),grand=1+.1*(d.b.find(b=>b.k==='wonder')?.w||0);this.graze=new Set(d.b.filter(b=>b.k==='sheep').map(b=>b.id));
-    for(const b of d.b){const T=TOWN[b.k];if(b.k==='house'){const n=this.folk(b);this.pop_+=n;if(this.helped(b,'bakery'))saved+=n*.4}if(b.k==='store')this.cap+=200*deep;if(b.k==='granary')this.barn+=350*deep;if(T?.jobs)this.jobs+=T.jobs;b.out=T?.make?this.yield(b,true):0;if(b.k==='mint'){if(!minted)continue;rate.i-=5}if(T?.coin)rate.c+=T.coin*(1+.5*(b.u||0))*(['market','tavern','dock'].includes(b.k)?trade:1)}
+    this.field=new Map();this.taken=new Map();this.glow=null;this.pop_=4+d.extra;this.jobs=0;const rate={c:0,w:0,s:0,f:0,i:0};this.season=this.seasonAt(d.t);const deep=this.law('cellar')?1.5:1,trade=this.law('market')?2:1,fair=this.num('fair')?1.25:1;this.cap=250+150*this.perk('barns');this.barn=0;let saved=0;const minted=d.res.i>0,wise=1+.08*Math.min(3,this.num('library')),grand=1+.1*(d.b.find(b=>b.k==='wonder')?.w||0);this.graze=new Set(d.b.filter(b=>b.k==='sheep').map(b=>b.id));
+    for(const b of d.b){const T=TOWN[b.k];if(b.k==='house'){const n=this.folk(b);this.pop_+=n;if(this.helped(b,'bakery'))saved+=n*.4}if(b.k==='store')this.cap+=200*deep;if(b.k==='granary')this.barn+=350*deep;if(T?.jobs)this.jobs+=T.jobs;b.slow=T?.jobs?this.half(b):1;b.out=T?.make?this.yield(b,true)*b.slow:0;if(b.k==='house')b.ch=this.charm(b).n;if(b.k==='mint'){if(!minted)continue;rate.i-=5}if(T?.coin)rate.c+=T.coin*b.slow*(1+.5*(b.u||0))*(['market','tavern','dock'].includes(b.k)?trade:1)}
     const staff=this.staff=this.jobs?Math.min(1,this.pop_/this.jobs):1,buff=k=>d.buffs[k]?.x||1,food=d.res.f>0?1:.5;
-    for(const b of d.b){const T=TOWN[b.k];if(T?.make)rate[T.make]+=b.out*this.tide(b.k)*staff*food*buff('make')*(1+.06*this.perk('tools')+.02*this.perk('favour'))*wise;if(b.k==='house')rate.c+=FOLK[b.l]*(.32+.04*b.l)*food*fair*(this.helped(b,'theatre')?1.5:1)*(d.b.some(o=>o.k==='statue'&&this.near(o,b,3))?1.25:1)}
-    this.made={...rate};rate.c=(rate.c+6)*buff('tax')*(1+.06*this.perk('purse'))*grand*(this.place.coin||1);rate.w+=5;rate.f+=4;for(const id of this.charters())if(id!==this.s.at){rate.c+=10;rate[REALM[id].good]+=8}if(this.season===3)rate.w-=this.pop_*.05;rate.f-=(this.pop_-saved)*.5*(1-.05*this.perk('table'));this.rate=rate;
+    for(const b of d.b){const T=TOWN[b.k];if(T?.make)rate[T.make]+=b.out*this.tide(b.k)*staff*food*buff('make')*(1+.06*this.perk('tools')+.02*this.perk('favour'))*wise;if(b.k==='house')rate.c+=FOLK[b.l]*(.26+.03*b.l)*clamp(1+.06*b.ch,.6,1.5)*food*fair*(this.helped(b,'theatre')?1.5:1)*(d.b.some(o=>o.k==='statue'&&this.near(o,b,3))?1.25:1)}
+    this.made={...rate};rate.c=(rate.c+6)*buff('tax')*(1+.06*this.perk('purse'))*grand*(this.place.coin||1);rate.w+=5;rate.f+=4;for(const id of this.charters())if(id!==this.s.at){const n=3*this.perk('watch');rate.c+=10+n;rate[REALM[id].good]+=8+n}if(this.season===3)rate.w-=this.pop_*.05;rate.f-=(this.pop_-saved)*.5*(1-.05*this.perk('table'));this.rate=rate;
     this.base=null;this.things=null;
   },
   yield(b,claim){ // goods per minute for a maker standing here
     const T=TOWN[b.k],lift=1+.5*(b.u||0);let n=0;const hit=[];if(T.flat){this.hit=[];return T.flat*lift*(this.law('bread')?1.3:1)*(this.smithy(b)?1.4:1)}
     this.around(b,T.r,(x,y)=>{if(n>=T.max)return;const k=this.key(x,y),t=this.at(x,y);
-      const ok=T.near==='field'?this.inside(x,y)&&t==='grass'&&!this.occ.has(k)&&!this.d.path[k]&&(!this.field.has(k)||this.field.get(k)===b.id):T.near==='tree'?t==='tree'&&!this.occ.has(k):t===T.near;
-      if(ok){n++;hit.push(k);if(claim&&T.near==='field')this.field.set(k,b.id)}});
+      const ok=T.near==='field'?this.inside(x,y)&&t==='grass'&&!this.occ.has(k)&&!this.d.path[k]&&(!this.field.has(k)||this.field.get(k)===b.id):(T.near==='tree'?t==='tree'&&!this.occ.has(k):t===T.near)&&(this.taken.get(k)??b.id)===b.id;
+      if(ok){n++;hit.push(k);if(claim)(T.near==='field'?this.field:this.taken).set(k,b.id)}});
     let v=n*T.per*lift;if(b.k==='farm'){if(this.d.b.some(o=>o.k==='mill'&&this.near(o,b,this.reach(o))))v*=1.5;if(this.law('bread'))v*=1.3}
     if(b.k==='wood'&&this.law('forest'))v*=1.4;if(b.k==='wood'&&this.helped(b,'saw')||(b.k==='quarry'||b.k==='iron')&&this.helped(b,'yard'))v*=1.5;if(this.smithy(b))v*=1.4;this.hit=hit;return v;
   },
   smithy(b){return this.d.b.some(o=>o.k==='smith'&&this.near(o,b,this.reach(o)))},
   has(h,s){return this.d.b.some(o=>TOWN[o.k]?.svc===s&&this.near(o,h,this.reach(o)))},
-  goal(h){let l=0;while(l<5&&WANTS[l].every(s=>this.has(h,s)))l++;return l},
+  served_(h){let l=0;while(l<5&&WANTS[l].every(s=>this.has(h,s)))l++;return l}, // what the services alone allow
+  goal(h,ch=h.ch??this.charm(h).n){let l=this.served_(h);while(l&&ch<CHARM[l])l--;return l},
   can(cost){return Object.entries(cost).every(([k,v])=>!RES[k]||this.d.res[k]>=v)},
   pay(cost){for(const k in cost)if(RES[k])this.d.res[k]-=cost[k]},
   room(k){return k==='c'?1e9:this.cap+(k==='f'?this.barn:0)},
   gain(o){for(const k in o)this.d.res[k]=Math.min(Math.max(this.room(k),this.d.res[k]),this.d.res[k]+o[k])},
   buff(k,x,secs){this.d.buffs[k]={x,left:secs};this.calc()},
-  ready(){const q=this.climb();return q&&this.pop_>=q.p&&this.can(q)},
+  ready(){const q=this.climb();return q&&this.pop_>=q.p&&this.homes(q.h[0])>=q.h[1]&&this.can(q)},
   /* ---- putting things down ---- */
   fits(k,x,y,self){const n=TOWN[k].size||1;for(let j=0;j<n;j++)for(let i=0;i<n;i++){const q=this.key(x+i,y+j),t=this.at(x+i,y+j),o=this.occ.get(q);if(!this.inside(x+i,y+j)||(o&&o!==self)||t==='rock'||t==='ore'||(t==='water'&&k!=='path')||(this.d.path[q]))return false}if(TOWN[k].shore){let wet=false;this.around({k,x,y},1,(a,b)=>{if(this.at(a,b)==='water')wet=true});return wet}return true},
   choose(k,moving){this.pick=k;this.moving=moving||null;this.shelf=false;this.ghost=null;unhint();this.road=[];if(k==='path')return this.tool('auto');this.hud()},
   tell(){ // what the ghost would do here
     const k=this.pick,g=this.ghost,T=TOWN[k];if(k==='path')return this.roadsay();if(!g)return(T.d&&!this.moving?T.d+'. ':'')+'Tap a spot';if(!g.ok)return T.shore?'This has to stand right by the water':'Something is in the way here';
-    const b={k,x:g.x,y:g.y,id:this.moving?.id??-1,u:this.moving?.u};g.hit=[];
-    if(T.make){const v=this.yield(b);g.hit=this.hit;return v?'Makes '+Math.round(v)+' '+RES[T.make][0]+' a minute'+(this.resting(k)?', but not in winter':''):{tree:'No trees close enough',field:'No open grass for fields',water:'Too far from the river',rock:'Needs grey rocks close by',ore:'Needs rusty rocks close by'}[T.near]}
+    const b={k,x:g.x,y:g.y,id:this.moving?.id??-1,u:this.moving?.u};g.hit=[];g.bad=[];
+    const loud=NOISY.includes(k)?this.d.b.filter(o=>o.k==='house'&&this.near(b,o,NOISE)):[],far=T.jobs&&this.hold(b).includes('home'),note=(far?'. Too far from any home, so half pace':'')+(loud.length?'. Noise bothers '+loud.length+(loud.length>1?' homes':' home'):'');g.bad=loud.map(o=>this.key(o.x,o.y));
+    if(T.make){const v=this.yield(b)*(far?.5:1);g.hit=this.hit;return v?'Makes '+Math.round(v)+' '+RES[T.make][0]+' a minute'+(this.resting(k)?', but not in winter':'')+note:{tree:'No free trees close enough',field:'No open grass for fields',water:'No free water close enough',rock:'Needs free grey rocks close by',ore:'Needs free rusty rocks close by'}[T.near]}
     const homes=this.d.b.filter(o=>o.k==='house'&&this.near(b,o,this.reach(b)));
     if(T.svc){g.hit=homes.map(o=>this.key(o.x,o.y));const fresh=homes.filter(o=>!this.has(o,T.svc)).length;return'Reaches '+homes.length+(homes.length===1?' home, ':' homes, ')+fresh+' new'}
-    if(k==='mill'||k==='smith'){const w=this.d.b.filter(o=>(k==='mill'?o.k==='farm':TOWN[o.k]?.make)&&this.near(b,o,this.reach(b)));g.hit=w.map(o=>this.key(o.x,o.y));return'Helps '+w.length+(k==='mill'?' farms':' workplaces')}
-    if(k==='statue'){g.hit=homes.map(o=>this.key(o.x,o.y));return homes.length+(homes.length===1?' home pays':' homes pay')+' a quarter more'}
-    if(k==='house'){const l=this.goal(b);return l?'Can grow into a '+HOMES[l].toLowerCase():'Needs a well nearby to grow'}
-    return T.d;
+    if(k==='mill'||k==='smith'){const w=this.d.b.filter(o=>(k==='mill'?o.k==='farm':TOWN[o.k]?.make)&&this.near(b,o,this.reach(b)));g.hit=w.map(o=>this.key(o.x,o.y));return'Helps '+w.length+(k==='mill'?' farms':' workplaces')+note}
+    if(k==='statue'){g.hit=homes.map(o=>this.key(o.x,o.y));return homes.length+(homes.length===1?' home gains':' homes gain')+' charm and pay more'}
+    if(k==='house'){const c=this.charm(b).n,l=this.goal(b,c),m=this.served_(b);return'Charm '+c+'. '+(c<0?'Too noisy to grow':!m?'Needs a well nearby to grow':m>l?'Needs charm '+CHARM[l+1]+' to be a '+HOMES[l+1].toLowerCase():'Can grow into a '+HOMES[l].toLowerCase())}
+    return T.d+note;
   },
   put(){
     const g=this.ghost,k=this.pick,T=TOWN[k],d=this.d;if(!g?.ok)return;
-    if(!this.moving&&!this.can(this.cost(k)))return;
+    if(!this.can(this.moving?this.moveCost(k):this.cost(k)))return;
     const n=T.size||1;for(let j=0;j<n;j++)for(let i=0;i<n;i++){const q=this.key(g.x+i,g.y+j);if(this.at(g.x+i,g.y+j)==='tree'){d.cut[q]=1;this.gain({w:3})}}
-    let b=this.moving;if(b){b.x=g.x;b.y=g.y}else{this.pay(this.cost(k));b={k,x:g.x,y:g.y,id:d.id++};if(k==='house'){b.l=0;b.g=0}d.b.push(b)}
+    let b=this.moving;if(b){this.pay(this.moveCost(k));b.x=g.x;b.y=g.y}else{this.pay(this.cost(k));b={k,x:g.x,y:g.y,id:d.id++};if(k==='house'){b.l=0;b.g=0}d.b.push(b)}
     b.born=this.now;const v=this.road.length?this.join(this.road):1;for(const q of this.road)this.lay(q,v);this.road=[];this.calc();this.leave();
     const [x,y]=this.mid(b);if(!calm)this.dust={x,y,l:1};this.ghost=null;
     if(k==='cathedral'&&!this.moving)toast('The cathedral bells ring out');
@@ -764,8 +804,8 @@ const K={
   join(o){for(const k of o){const [x,y]=k.split(',').map(Number);for(const [a,b] of[[1,0],[-1,0],[0,1],[0,-1]]){const v=this.d.path[this.key(x+a,y+b)];if(v)return v}}return 1}, // match the street it meets
   edges(b){const n=this.size(b),o=[];this.around(b,1,(x,y)=>{if((x>=b.x&&x<b.x+n)!==(y>=b.y&&y<b.y+n)&&this.inside(x,y))o.push([x,y])});return o},
   laid(k){return this.draft?.has(k)?this.draft.get(k):this.d.path[k]},
-  served(b,deep=1){ // on a street, or right beside something that is
-    return this.edges(b).some(([x,y])=>{const k=this.key(x,y);if(this.laid(k))return true;const o=this.occ.get(k);return deep&&o&&o!==b&&o!==this.moving&&o.k!=='wall'&&this.served(o,0)})},
+  served(b,deep=1,real){ // on a street, or right beside something that is
+    return this.edges(b).some(([x,y])=>{const k=this.key(x,y);if(real?this.d.path[k]:this.laid(k))return true;const o=this.occ.get(k);return deep&&o&&o!==b&&o!==this.moving&&o.k!=='wall'&&this.served(o,0,real)})},
   route(from,block){ // the straightest easy way from some tiles to the nearest street
     const ring=Object.keys(this.d.path).length||this.draft?.size?null:new Set(this.edges(this.d.b[0]).map(([x,y])=>this.key(x,y))),goal=k=>ring?ring.has(k):this.laid(k),
       toll=(x,y)=>{const k=this.key(x,y),o=this.occ.get(k);if(!this.inside(x,y)||block?.has(k)||o&&o!==this.moving)return 99;if(this.laid(k))return 0;const t={grass:this.field.has(k)?2.4:1,tree:1.8,water:6}[this.at(x,y)]??99;return t+([[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>this.laid(this.key(x+a,y+b)))?.5:0)},
@@ -798,7 +838,7 @@ const K={
     $('shelf').hidden=!open;$('dock').hidden=open;const way=this.pick==='path'&&!this.map;$('tabs').hidden=!way;$('surf').hidden=!way||this.mode==='remove';$('stock').hidden=this.map;$('want').hidden=false;g.hidden=false;g.className='';g.disabled=false;w.hidden=open||!!this.pick||this.map;a.hidden=open||!!this.pick;a.className='';
     if(this.map){const n=this.charters().length;$('goal').textContent=n+' of 10 charters, '+this.s.renown+' renown';face(g,'town','To town');face(a,'renown','Council');a.className='say';return}
     if(!$('rc'))$('stock').innerHTML=Object.keys(RES).map(k=>'<span role="img" aria-label="'+RES[k][0]+'">'+ico(k)+'<b id="r'+k+'"></b></span>').join('');
-    for(const k in RES){const n=Math.floor(d.res[k]);$('r'+k).textContent=n>9999?(n/1000).toFixed(1)+'k':n}$('ri').parentNode.hidden=d.rank<1&&d.res.i<1;$('stock').classList.toggle('tight',$('stock').textContent.length>17);
+    for(const k in RES){const n=Math.floor(d.res[k]);$('r'+k).textContent=n>99999?Math.round(n/1000)+'k':n>9999?(n/1000).toFixed(1)+'k':n}$('ri').parentNode.hidden=d.rank<1&&d.res.i<1;$('stock').classList.toggle('tight',$('stock').textContent.length>17);
     const gl=$('goal');gl.textContent=open?'':way?'':this.pick?this.tell():this.rate.f<0&&d.res.f<40?'Food is running low. Build a farm.':this.jobs>this.pop_?'Not enough people for every job. Build homes.':'';
     if(way){const tb=$('tabs');if(tb.dataset.on!==this.mode){tb.dataset.on=this.mode;tb.innerHTML='';for(const [m,n] of[['auto','Auto'],['draw','Draw'],['remove','Remove']]){const b=document.createElement('button');b.innerHTML='<span></span>';b.firstChild.textContent=n;b.className=m===this.mode?'on':'';b.onclick=()=>this.tool(m,this.mode==='auto'&&m==='draw');tb.append(b)}}
       const sf=$('surf');if(!sf.children.length)SURF.forEach((q,v)=>{if(!v)return;const b=document.createElement('button'),c=document.createElement('canvas');c.width=60*DPR;c.height=34*DPR;const x=c.getContext('2d'),was=this.season;x.scale(DPR,DPR);x.transform(28,15,-28,15,30,17);x.beginPath();x.rect(-.5,-.5,1,1);x.clip();this.season=1;this.pave(x,v,9);this.season=was;b.append(c,q.n);b.onclick=()=>this.surface(v);sf.append(b)});[...sf.children].forEach((b,i)=>{b.className=i+1===(this.s.surf||1)?'on':'';b.setAttribute('aria-pressed',b.className==='on')});
@@ -831,7 +871,7 @@ const K={
     if(d.rank>1){const y=this.year();o.push(['Hold a festival',d.fest===y?'The next one is in the new year':'Once a year, and everyone comes',()=>this.feast(),d.fest===y])}
     o.push(['See the kingdom',d.rank?this.charters().length+' of 10 charters, '+this.s.renown+' renown':'Nine more places to build, one day',()=>this.openMap()],['Back to the town','',()=>{}]);
     const per=k=>(this.rate[k]>=0?'+':'−')+Math.abs(Math.round(this.rate[k]))+' '+RES[k][0];
-    const q=this.climb();G.sheet(this.place.n,RANKS[d.rank]+' of '+this.pop_+' people, in '+SEASONS[this.season].toLowerCase()+'.\nEach minute: '+Object.keys(RES).filter(k=>Math.round(this.rate[k])).map(per).join(', ')+'.\n'+(q?'Next keep: '+q.p+' people, '+priceText(q)+'.':d.done?(d.b.find(b=>b.k==='wonder')?.w>4?'The pride of the kingdom.':'Raise a grand work for renown.'):'Build a cathedral to earn your crown.')+(d.laws.length?'\nLaws: '+d.laws.map(k=>LAWS[k][0]).join(', ')+'.':''),o);
+    const q=this.climb();G.sheet(this.place.n,RANKS[d.rank]+' of '+this.pop_+' people, in '+SEASONS[this.season].toLowerCase()+'.\nEach minute: '+Object.keys(RES).filter(k=>Math.round(this.rate[k])).map(per).join(', ')+'.\n'+(q?'Next keep: '+this.asks(q)+' (you have '+this.homes(q.h[0])+'), '+priceText(q)+'.':d.done?(d.b.find(b=>b.k==='wonder')?.w>4?'The pride of the kingdom.':'Raise a grand work for renown.'):'Build a cathedral to earn your crown.')+(d.laws.length?'\nLaws: '+d.laws.map(k=>LAWS[k][0]).join(', ')+'.':''),o);
   },
   year(){return Math.floor(this.d.t/SEASON/(this.place.year?.length||4))},
   feast(){const f=Math.ceil(this.pop_*.6/5)*5,c=Math.ceil(this.pop_*.8/5)*5,cost={f,c};G.sheet('Hold a festival','It costs '+priceText(cost)+'.',[...FEASTS.map(([n,k,x,t,line])=>[n,line,()=>{this.pay(cost);this.d.fest=this.year();this.buff(k,x,t);this.pop(this.d.b[0],n);this.leave();this.hud()},!this.can(cost)]),['Not yet','',()=>{}]])},
@@ -847,7 +887,7 @@ const K={
     if(n<R.open)return G.sheet(R.n,R.say+' You need '+R.open+(R.open>1?' royal charters':' royal charter')+' to build here, and have '+n+'.',[['Back to the map','',()=>{}]]);
     const go=()=>{this.leave();this.s.at=id;this.d=null;this.start();this.leave();toast(R.n)};
     const perk=this.won(id)?'':' A royal charter here lets every town build a '+gift.n.toLowerCase()+'.';
-    G.sheet(R.n,(t?RANKS[t.rank]+' with '+t.b.length+' buildings. ':R.say)+perk,[[here?'Back to town':t?'Go there':'Found a town here',here||!t?'':'It has kept working while you were gone',here?()=>{this.map=false;this.hud()}:go],['Back to the map','',()=>{}]]);
+    G.sheet(R.n,(t?RANKS[t.rank]+' with '+t.b.length+' buildings. ':R.say)+perk,[[here?'Back to town':t?'Go there':'Found a town here',here||!t?'':'It is just as you left it',here?()=>{this.map=false;this.hud()}:go],['Back to the map','',()=>{}]]);
   },
   council(){
     const o=Object.entries(COUNCIL).map(([k,[n,line,c,max]])=>{const l=this.perk(k),p=c*(l+1),full=l>=max;return[n+(l?' '+l:''),full?line+'. Complete':line+'. '+p+' renown',()=>{this.s.renown-=p;this.s.up[k]=l+1;this.calc();this.leave();this.hud();this.council()},full||this.s.renown<p]});
@@ -901,13 +941,15 @@ const K={
   landmark(){return Object.keys(REALM).indexOf(this.d.kind)%5},
   inspect(b){
     const T=TOWN[b.k],per=v=>Math.round(v*this.staff);
-    if(b.k==='keep'){const q=this.climb();return G.sheet('The keep',q?'Raise it with '+q.p+' people, '+priceText(q)+'.':'The heart of a royal city.',[['Close','',()=>{}]])}
+    if(b.k==='keep'){const q=this.climb();return G.sheet('The keep',q?'To raise it: '+this.asks(q)+' (you have '+this.pop_+' and '+this.homes(q.h[0])+'), '+priceText(q)+'.':'The heart of a royal city.',[['Close','',()=>{}]])}
     let say=T.d+'.';if(T.make)say='Makes '+per(b.out)+' '+RES[T.make][0]+' a minute.'+(this.resting(b.k)?' It rests in winter.':this.season===2&&this.tide(b.k)>1?' Doubled for the harvest.':'')+(this.staff<1?' It is short of workers.':'');
-    if(b.k==='house'){const miss=(WANTS[b.l]||[]).filter(s=>!this.has(b,s));say=this.folk(b)+' people live here. '+(b.l>4?'It has everything it wants.':miss.length?'To grow, it wants '+miss.map(s=>SVC[s]).join(' and ')+' nearby.':'It is growing.')}
     if(b.k==='wonder'){const w=b.w||0,h=this.place.hard,c={c:Math.ceil(1500*(w+1)*h/50)*50,w:250+130*w,s:350+150*w,i:80+50*w},re=[6,8,10,14,22][w],name=GRAND[this.landmark()][0];
       return G.sheet(name,w>4?'Finished, and seen from miles away. It brings half as much coin again.':'Stage '+w+' of 5. Each stage brings 10% more coin.',[...(w>4?[]:[['Build the next stage','Costs '+priceText(c)+'. Earns '+re+' renown',()=>{this.pay(c);b.w=w+1;b.born=this.now;this.honour(re);this.calc();this.leave();this.pop(b,'+'+re+' renown');this.hud()},!this.can(c)]]),['Move it','It costs nothing',()=>this.choose(b.k,b)],['Close','',()=>{}]])}
+    if(b.k==='house'){const c=this.charm(b),l=b.l,m=this.served_(b);say=this.folk(b)+' people live here.\nCharm '+c.n+(c.why.length?': '+c.why.map(([n,t])=>t+' '+(n>0?'+':'−')+Math.abs(n)).join(', '):'')+'.\n'+(l>4?'It has everything it wants.':c.n<0?'It is too noisy to grow.':m<=l?'To grow, it wants '+WANTS[l].filter(s=>!this.has(b,s)).map(s=>SVC[s]).join(' and ')+' nearby.'+(c.n<CHARM[l+1]?' It also needs charm '+CHARM[l+1]+'.':''):c.n<CHARM[l+1]?'To grow, it needs charm '+CHARM[l+1]+'.':'It is growing.')}
+    for(const h of this.hold(b))say+=h==='home'?'\nHalf pace: no home within '+WALK+' tiles.':'\nHalf pace: no street.';
+    if(NOISY.includes(b.k))say+='\nNoisy: homes within '+NOISE+' tiles lose 2 charm.';
     const more=[],u=b.u||0,top=2+this.perk('guild');if(!FIXED.includes(b.k)){if(u<top){const c=this.upCost(b),step=[1,3,4,4][u],locked=this.d.rank<step;more.push(['Improve to level '+(u+2),locked?'Needs a '+RANKS[step].toLowerCase():(T.make?'Makes more. ':T.svc||T.r?'Reaches further. ':'Earns more. ')+'Costs '+priceText(c),()=>{this.pay(c);b.u=u+1;b.born=this.now;this.calc();this.leave();this.pop(b,'Level '+(u+2));this.hud()},locked||!this.can(c)])}if(b.k==='dock')more.unshift(['Trade by boat','Prices change with the seasons',()=>this.trade()])}
-    G.sheet((b.k==='house'?HOMES[b.l]:T.n)+(u?', level '+(u+1):''),say,[...more,['Move it','It costs nothing',()=>this.choose(b.k,b)],['Take it down','You get half the cost back',()=>{const o={};const was=b.k==='house'?{w:10}:T.cost;for(const k in was)o[k]=Math.floor(was[k]/2);this.gain(o);this.d.b.splice(this.d.b.indexOf(b),1);this.calc();this.leave();this.hud()}],['Close','',()=>{}]]);
+    G.sheet((b.k==='house'?HOMES[b.l]:T.n)+(u?', level '+(u+1):''),say,[...more,['Move it','Costs '+priceText(this.moveCost(b.k)),()=>this.choose(b.k,b),!this.can(this.moveCost(b.k))],['Take it down','You get half the cost back',()=>{const o={};const was=b.k==='house'?{w:10}:T.cost;for(const k in was)o[k]=Math.floor(was[k]/2);this.gain(o);this.d.b.splice(this.d.b.indexOf(b),1);this.calc();this.leave();this.hud()}],['Close','',()=>{}]]);
   },
   /* ---- fingers ---- */
   tile(px,py){const x=(px-W/2)/this.z+this.x,y=(py-H*.47)/this.z+this.y;return[Math.round(x/TW+y/TH),Math.round(y/TH-x/TW)]},
@@ -942,8 +984,8 @@ const K={
     if((d.res.i<=0)!==!!this.bare){this.bare=d.res.i<=0;if(this.num('mint'))dirty=true}
     for(const k in d.buffs)if((d.buffs[k].left-=s)<=0){delete d.buffs[k];dirty=true}
     if((d.res.f<=0)!==!!this.hungry){this.hungry=d.res.f<=0;dirty=true}
-    const speed=s/13*(d.buffs.grow?.x||1)*(this.season===0?1.6:1);
-    for(const b of d.b)if(b.k==='house'){const g=this.goal(b);if(g>b.l&&d.res.f>0){b.g+=speed*(.7+hash(b.id,3)*.6);if(b.g>=1){b.g=0;const was=FOLK[b.l++];b.born=this.now;this.pop(b,'+'+(FOLK[b.l]-was)+' people');dirty=true}}else if(g<b.l){b.g-=speed*.3;if(b.g<=-1){b.g=0;b.l--;dirty=true}}else b.g=0}
+    const speed=s/24*(d.buffs.grow?.x||1)*(this.season===0?1.6:1);
+    for(const b of d.b)if(b.k==='house'){const g=this.goal(b);if(g>b.l&&b.ch>=0&&d.res.f>0){b.g+=speed*(.7+hash(b.id,3)*.6);if(b.g>=1){b.g=0;const was=FOLK[b.l++];b.born=this.now;this.pop(b,'+'+(FOLK[b.l]-was)+' people');dirty=true}}else if(this.served_(b)<b.l){b.g-=speed*.3;if(b.g<=-1){b.g=0;b.l--;dirty=true}}else b.g=0}
     if(d.guest==null&&(d.wait-=s)<=0){d.guest=Math.floor(rand(GUESTS.length));if(!this.pick&&!this.shelf)this.pop(d.b[0],'A visitor has come')}
     if(dirty)this.calc();if(d.rank===4&&!d.done)this.crown();
     this.saveIn=(this.saveIn||0)+s;if(this.saveIn>15){this.saveIn=0;this.leave()}
@@ -1097,10 +1139,11 @@ const K={
     if(this.base)x.drawImage(this.base.c,this.base.ox,this.base.oy,this.base.w,this.base.h);
     const vw=w/2/z+90,up=h*mid/z+60,dn=h*(1-mid)/z+150,g=this.ghost;
     const mark=(i,j,c,line)=>{const [a,b]=this.iso(i,j);x.beginPath();x.moveTo(a,b-TH/2+1);x.lineTo(a+TW/2-2,b);x.lineTo(a,b+TH/2-1);x.lineTo(a-TW/2+2,b);x.closePath();x.fillStyle=c;x.fill();if(line){x.strokeStyle=line;x.lineWidth=2;x.stroke()}};
+    if(this.pick==='house'&&!this.map){if(!this.glow){this.glow=[];for(let j=0;j<MAP;j++)for(let i=0;i<MAP;i++)if(this.fits('house',i,j)){const c=this.charm({k:'house',x:i,y:j,id:-2}).n;if(c)this.glow.push([i,j,c])}}for(const [i,j,c] of this.glow)mark(i,j,c<0?'#d9483b66':c>3?'#fff27acc':c>1?'#fff27a88':'#fff27a40')}
     const plan=this.pick==='path'?this.draft:g&&this.road?.length?new Map(this.road.map(k=>[k,1])):null,lit=new Set();
     if(plan?.size){if(g){const v=this.join(this.road);for(const k of plan.keys())plan.set(k,v)}const near=new Set();for(const [k,v] of plan){const [i,j]=k.split(',').map(Number);if(!v){mark(i,j,'#d9483bb8','#fff');continue}lit.add(k);near.add(k);for(const [a,b] of[[1,0],[-1,0],[0,1],[0,-1]]){const q=this.key(i+a,j+b);if(this.d.path[q]&&!plan.has(q))near.add(q)}}
       const has=k=>plan.has(k)?plan.get(k):this.d.path[k];if(lit.size)this.streets(x,[...near],has,this.doors(g?[...this.d.b.filter(b=>b!==this.moving),{k:this.pick,x:g.x,y:g.y}]:this.d.b,has),lit)}
-    if(g){const T=TOWN[this.pick],n=T.size||1;if(T.r&&g.ok)this.around({k:this.pick,x:g.x,y:g.y},T.r,(i,j)=>{if(this.inside(i,j))mark(i,j,'#fff6e62b')});for(const k of g.hit||[])mark(...k.split(',').map(Number),'#ffe27a88','#fff6c8');for(let j=0;j<n;j++)for(let i=0;i<n;i++)mark(g.x+i,g.y+j,g.ok?'#ffffff77':'#d9483bcc','#fff')}
+    if(g){const T=TOWN[this.pick],n=T.size||1;if(T.r&&g.ok)this.around({k:this.pick,x:g.x,y:g.y},T.r,(i,j)=>{if(this.inside(i,j))mark(i,j,'#fff6e62b')});for(const k of g.hit||[])mark(...k.split(',').map(Number),'#ffe27a88','#fff6c8');for(const k of g.bad||[])mark(...k.split(',').map(Number),'#d9483bb0','#fff');for(let j=0;j<n;j++)for(let i=0;i<n;i++)mark(g.x+i,g.y+j,g.ok?'#ffffff77':'#d9483bcc','#fff')}
     const all=this.things??=this.list(),vis=all.filter(o=>Math.abs(o.x-cx)<vw&&o.y>cy-up&&o.y<cy+dn);
     for(const p of this.walk){const i=lerp(p.x,p.tx,Math.min(1,p.k)),j=lerp(p.y,p.ty,Math.min(1,p.k)),[a,b]=this.iso(i+p.o,j-p.o);vis.push({x:a,y:b,p})}
     if(this.d.b.some(b=>b.k==='dock'))for(const q of[1,2]){const span=MAP+RIM*2-2,j=((this.now*.42+q*17)%span)-RIM+1,[a,b]=this.iso(this.river(j),j);vis.push({x:a,y:b,boat:q})}
@@ -1126,8 +1169,18 @@ const K={
     this.scene(x,W,H,this.x,this.y,this.z,.47,this.dusk());
     const se=this.season,many=calm?0:[12,0,16,60][se];for(let i=0;i<many;i++){const v=se===3?26+hash(i,300)*30:20+hash(i,300)*16,X=((hash(i,301)*W+Math.sin(this.now*.7+i)*18+this.now*(se===3?5:12))%(W+20)+W+20)%(W+20)-10,Y=(hash(i,302)*H+this.now*v)%H;x.fillStyle=se===3?'#ffffff':se===0?'#ffd3dc':['#d9772f','#e2b545','#b4532f'][i%3];x.globalAlpha=se===3?.85:.8;if(se===3)disc(x,X,Y,1.4+hash(i,303)*1.8);else{x.save();x.translate(X,Y);x.rotate(this.now*1.2+i);x.beginPath();x.ellipse(0,0,4,2.2,0,0,TAU);x.fill();x.restore()}}x.globalAlpha=1;
     const X=a=>(a-this.x)*this.z+W/2,Y=b=>(b-this.y)*this.z+H*.47;x.textAlign='center';x.textBaseline='middle';x.font='800 16px '+KF;x.lineJoin='round';
+    for(const b of this.d.b)if(b.slow<1||this.ghost?.bad?.includes(this.key(b.x,b.y))){const [a,c]=this.mid(b),q=X(a),w=Y(c-50);x.fillStyle='#b3341f';disc(x,q,w,10);x.fillStyle='#fff';x.fillText('!',q,w+1)}
     for(const p of this.pops){x.globalAlpha=Math.min(1,p.l*2);x.strokeStyle='#2b3a34';x.lineWidth=5;x.strokeText(p.s,X(p.x),Y(p.y));x.fillStyle='#fff6e6';x.fillText(p.s,X(p.x),Y(p.y))}x.globalAlpha=1;
 
+  },
+  snap(x,w,h,o){
+    const names=['d','land','walk','ghost','base','things','occ','field','taken','graze','now','dust','pick','moving','draft','road','season','map','glow'],keep=names.map(n=>this[n]);
+    const d={...this.fresh(),seed:4,rank:o.rank||1,t:o.t||300,id:50,b:[],path:{},cut:{}};this.begin(d);this.ghost=this.dust=this.pick=this.draft=this.road=this.moving=null;this.map=false;this.now=1.3;
+    for(const k of this.land.keys())this.land.set(k,'grass');for(const [t,l] of Object.entries(o.land||{}))for(const [a,b] of l)this.land.set(this.key(a,b),t);
+    for(const [a,b,v] of o.path||[])d.path[this.key(a,b)]=v||1;for(const [k,a,b,l] of o.b)d.b.push({k,x:a,y:b,l,g:0,id:d.id++});this.calc();this.walk=[];
+    if(o.ghost){const [k,a,b]=o.ghost;this.pick=k;this.ghost={x:a,y:b,ok:true};this.tell()}
+    const z=o.z||1.25,[cx,cy]=this.iso(...(o.at||[12,12]));x.fillStyle='#8fc363';x.fillRect(0,0,w,h);x.save();x.translate(w/2,h*.56);x.scale(z,z);x.translate(-cx,-cy);this.ground(x,2,22,2,22);x.restore();this.base=0;this.scene(x,w,h,cx,cy,z,.56,0);
+    names.forEach((n,i)=>this[n]=keep[i]);
   },
   poster(x,w,h){
     const keep={d:this.d,land:this.land,walk:this.walk,ghost:this.ghost,base:this.base,things:this.things,occ:this.occ,field:this.field,graze:this.graze,now:this.now,dust:this.dust,pick:this.pick,draft:this.draft,road:this.road};
@@ -1152,6 +1205,45 @@ function home(){
   for(const [id,g] of[['pK',K],['pS',S],['pG',G]]){const c=$(id),r=c.parentNode.getBoundingClientRect();c.width=r.width*DPR;c.height=r.height*DPR;const x=c.getContext('2d');x.scale(DPR,DPR);g.poster(x,r.width,r.height)}
 }
 function open(g){wear(g===S?'S':g===G?'G':'K');$('gather').dataset.f='';$('home').hidden=true;$('play').hidden=false;measure();game=g;g.start();last=0}
+/* ---------- Main menu: progress and guide ---------- */
+const panel=(cls,title,text)=>{const p=$('sheet');p.dataset.t='';p.className=cls;p.innerHTML='<div class="head"><h2></h2><p></p></div><div class="rows"></div><div class="feet"></div>';p.querySelector('h2').textContent=title;const q=p.querySelector('p');q.textContent=text||'';q.hidden=!text;p.hidden=false;return p};
+const plank=(box,t,fn)=>{const b=document.createElement('button');b.textContent=t;b.onclick=fn;box.append(b);return b};
+function progress(){
+  G.sheet('Progress','Change how much you have, or start a game over.',[['Kingsbrook',$('infoK').textContent,editTowns],['Slingshot',$('infoS').textContent,editSling],['Glasshouse',$('infoG').textContent,editGlass],['Close','',()=>{}]]);
+}
+function edit(title,text,fields,keep,over){ // fields: name, value, lowest, highest, step
+  const p=panel('high',title,text),rows=p.querySelector('.rows'),feet=p.querySelector('.feet'),ins=fields.map(([n,v,lo,hi,step],i)=>{
+    const f=document.createElement('div'),l=document.createElement('label'),q=document.createElement('input'),top=Math.max(hi,v),get=()=>clamp(parseInt(q.value.replace(/\D/g,''),10)||0,lo,top);f.className='field';l.textContent=n;l.htmlFor=q.id='f'+i;q.inputMode='numeric';q.autocomplete='off';q.value=v;q.onclick=()=>q.select();q.onblur=()=>{q.value=get()};q.onkeydown=e=>{if(e.key==='Enter')q.blur()};
+    const by=(t,d)=>{const b=document.createElement('button');b.className='step';b.textContent=t;b.setAttribute('aria-label',(d<0?'Less ':'More ')+n.toLowerCase());b.onclick=()=>{q.value=clamp(get()+d,lo,top)};return b};f.append(l,by('−',-step),q,by('+',step));rows.append(f);return get});
+  const back=()=>{home();progress()};plank(feet,'Start over',over);plank(feet,'Cancel',back);plank(feet,'Save',()=>{keep(ins.map(g=>g()));back()});
+}
+const sure=(title,text,yes,no)=>G.sheet(title,text+' This cannot be undone.',[['Yes, start over','Clear it for good',()=>{yes();home();progress()}],['No, keep my game','',no]]);
+function editTowns(){
+  const ids=Object.keys(K.s.towns),all=()=>sure('Start Kingsbrook over?','Every town, all your goods and your renown will be cleared.',()=>{K.s={towns:{},at:'valley',renown:0,up:{},surf:K.s.surf,auto:K.s.auto};K.d=null;save('kingsbrook',K.s)},progress);
+  if(!ids.length)return G.sheet('Kingsbrook','You have no town yet. Play it once and it will show up here.',[['Back','',progress]]);
+  if(ids.length<2)return editTown(ids[0],all);
+  G.sheet('Kingsbrook','Pick a town to change.',[...ids.map(id=>[REALM[id].n,RANKS[K.s.towns[id].rank]+' with '+K.s.towns[id].b.length+' buildings',()=>editTown(id)]),['Start the whole kingdom over','Clears every town and your renown',all],['Back','',progress]]);
+}
+function editTown(id,all){
+  const t=K.s.towns[id],n=REALM[id].n,ks=Object.keys(RES);
+  edit(n,'Renown is shared by every town.',[...ks.map(k=>[RES[k][0][0].toUpperCase()+RES[k][0].slice(1),Math.floor(t.res[k]),0,99999,100]),['Renown',Math.floor(K.s.renown),0,9999,10]],v=>{ks.forEach((k,i)=>{if(v[i]!==Math.floor(t.res[k]))t.res[k]=v[i]});K.s.renown=v[5];K.d=null;save('kingsbrook',K.s)},
+    all||(()=>sure('Start '+n+' over?','This town goes back to bare land. Your other towns and renown stay.',()=>{delete K.s.towns[id];K.d=null;save('kingsbrook',K.s)},()=>editTown(id))));
+}
+function editSling(){const o=S.s;edit('Slingshot','',[['Planet',o.at,0,99999,1],['Best planet',o.best,0,99999,1],['Stardust',o.dust,0,999999,10]],([a,b,c])=>{Object.assign(o,{at:a,best:Math.max(a,b),dust:c});save('slingshot',o)},()=>sure('Start Slingshot over?','You go back to the first planet with no stardust.',()=>{S.s={at:0,best:0,dust:0};save('slingshot',S.s)},editSling))}
+function editGlass(){const o=G.s,q={...fresh(),...o.run},ks=['night','lights','heat','ember','twin','floor','calm'];edit('Glasshouse','',[['Night',q.night,0,999,1],['Lights',q.lights,1,300,5],['Hit strength',q.heat,1,999,1],['Embers',q.ember,0,50,1],['Twin flames',q.twin,0,20,1],['Floor bounces',q.floor,0,20,1],['Still nights',q.calm,0,50,1],['Best night',o.best,0,999,1]],v=>{ks.forEach((k,i)=>q[k]=v[i]);o.run=q;o.best=Math.max(v[7],v[0]);save('glasshouse',o)},()=>sure('Start Glasshouse over?','Your run and your best night will be cleared.',()=>{G.s={best:0,run:null};G.r=null;save('glasshouse',G.s)},editGlass))}
+const span=(a,b,y,v)=>[...Array(b-a+1).keys()].map(i=>[a+i,y,v]),blob=(x,y,w,h)=>[...Array(w*h).keys()].map(i=>[x+i%w,y+Math.floor(i/w)]);
+const GUIDE=[
+  ['How to play',{b:[['keep',11,10],['house',13,13,1],['house',11,13,1],['well',15,11],['farm',9,13]],path:span(8,16,12),at:[12,11.3],z:.95},'<p>Tap <b>Build</b>, choose a building, tap a spot, then tap <b>Place</b>. Drag to look around and pinch to zoom.</p><p>Tap any building to improve it, move it or take it down. Moving costs a little, so plan ahead.</p><p>Your goal is to raise the keep, from hamlet to royal city. The <b>Town</b> button shows what the next one needs.</p><p>You cannot lose. Nothing happens while the game is closed.</p>'],
+  ['Homes',{b:[['house',10,13,0],['house',11,13,1],['house',12,13,2],['house',13,13,3],['house',14,13,4],['house',15,13,5],['well',11,11],['market',13,11]],path:span(9,16,12),at:[12.5,12.5],rank:3,z:1.05},'<p>Homes grow by themselves when they have what they want nearby. Bigger homes bring more people and more coin.</p><table><tr><td>Cottage</td><td>A well</td></tr><tr><td>Townhouse</td><td>Market and chapel, charm 2</td></tr><tr><td>Merchant</td><td>Tavern and garden, charm 3</td></tr><tr><td>Noble house</td><td>Abbey, a watchtower or wall, charm 4</td></tr><tr><td>Mansion</td><td>School and bathhouse, charm 6</td></tr></table><p>Tap a home to see what it is waiting for.</p>'],
+  ['Charm',{b:[['garden',12,11],['statue',14,11],['house',14,13,3],['house',12,13,3],['house',10,13,2]],path:span(8,16,12,3),land:{tree:blob(9,14,3,1),water:blob(14,15,4,3)},at:[12.5,12.6],rank:3},'<p>Charm is how nice a spot is to live in. Homes with more charm also pay more.</p><table><tr><td>+2</td><td>Each garden nearby, up to two</td></tr><tr><td>+2</td><td>A statue nearby</td></tr><tr><td>+1</td><td>Water within 2 tiles</td></tr><tr><td>+1</td><td>Three trees within 2 tiles</td></tr><tr><td>+1</td><td>Touching a cobble, flagstone or brick street</td></tr><tr><td>−2</td><td>Each noisy workplace within 2 tiles</td></tr><tr><td>−1</td><td>More than 3 homes touching it</td></tr></table><p>While you place a home, gold ground is charming and red ground is too noisy.</p>'],
+  ['Work',{b:[['house',12,13,1],['house',13,13,1],['house',15,13,1]],path:span(8,16,12),land:{rock:blob(10,9,3,2)},ghost:['quarry',11,11],at:[12,11.6]},'<p><b>Share nothing.</b> Each tree, rock, field or water tile feeds only one workplace, so spread them out.</p><p><b>Keep the noise away.</b> Woodcutters, quarries, mines, blacksmiths, sawmills and mason\'s yards upset homes within 2 tiles. Those homes turn red as you place one.</p><p><b>But not too far.</b> A workplace needs a home within 6 tiles and a street. Without them it runs at half pace and shows a red mark.</p><p><b>Pair things up.</b> Farms love a windmill, and all work loves a blacksmith.</p><p>After two of the same building, each one costs more, so a good spot beats an extra building.</p>'],
+  ['The kingdom',{b:[['keep',11,10],['cathedral',14,10],['house',11,13,4],['house',13,13,3],['granary',9,10],['farm',15,14]],path:span(8,16,12),at:[12.5,12],rank:4,t:800,z:1.1},'<p>Farms bring in double in <b>autumn</b> and rest in <b>winter</b>, when homes also burn wood. A granary keeps you fed.</p><p>A royal city with a <b>cathedral</b> earns a royal charter. That opens new towns on the map and gives every town a new building.</p><p>Only the town you are in does any work. The others wait as you left them, though royal towns send you goods while you play.</p><p>Finished goals earn <b>renown</b>. Spend it at the council, on the kingdom map, for lasting help everywhere.</p><p><b>A good start:</b> homes and a well by the castle, then a woodcutter in the trees 3 to 6 tiles away, and a farm on open grass.</p>'],
+];
+function guide(i=0){
+  const [t,o,text]=GUIDE[i],p=panel('guide',t),rows=p.querySelector('.rows'),feet=p.querySelector('.feet'),c=document.createElement('canvas');rows.innerHTML=text;rows.prepend(c);
+  const w=c.clientWidth,h=c.clientHeight,x=c.getContext('2d');c.width=w*DPR;c.height=h*DPR;x.scale(DPR,DPR);K.snap(x,w,h,o);
+  plank(feet,i?'Back':'Close',()=>i?guide(i-1):p.hidden=true);const n=document.createElement('span');n.textContent=i+1+' of '+GUIDE.length;feet.append(n);plank(feet,i<GUIDE.length-1?'Next':'Done',()=>i<GUIDE.length-1?guide(i+1):p.hidden=true);
+}
 let last=0;
 function frame(t){
   requestAnimationFrame(frame);if(!game)return;
@@ -1165,13 +1257,13 @@ addEventListener('pointermove',ev=>{if(game===K)K.drag(ev);if(held&&game===G)G.a
 addEventListener('pointerup',ev=>{if(game===K)K.up(ev);if(held&&game===G)G.fire();held=false});
 addEventListener('pointercancel',ev=>{K.fingers?.delete(ev.pointerId);held=false;G.ang=null});
 document.addEventListener('touchmove',ev=>{if(!ev.target.closest?.('#shelf,.rows'))ev.preventDefault()},{passive:false});
-$('goS').onclick=()=>open(S);$('goG').onclick=()=>open(G);$('goK').onclick=()=>open(K);$('alt').onclick=()=>K.other();$('realm').onclick=()=>{if($('sheet').hidden)K.openMap()};$('credits').onclick=()=>G.sheet('Credits','Everything else is drawn in code.',[['Icons','By Lorc, Delapouite, Caro Asercion and sbed at game-icons.net, CC BY 3.0, recoloured',()=>{},true],['Lettering','Nunito by Vernon Adams, Cyreal and Jacques Le Bailly, and Almendra by Ana Sanfelippo, SIL Open Font License',()=>{},true],['Wood and parchment','UI pack RPG extension by Kenney, CC0',()=>{},true],['Close','',()=>{}]]);$('shut').onclick=()=>K.back();$('back').onclick=()=>{if($('sheet').hidden&&!(game===K&&K.back()))home()};$('gather').onclick=()=>{if(game===K)K.button();else if(G.mode==='volley')G.settle()};
-let size='';addEventListener('resize',()=>{const s=innerWidth+'x'+innerHeight;if(s===size)return;size=s;if(!game)return home();measure();if(game===G)G.layout();});
+$('goS').onclick=()=>open(S);$('goG').onclick=()=>open(G);$('goK').onclick=()=>open(K);$('alt').onclick=()=>K.other();$('realm').onclick=()=>{if($('sheet').hidden)K.openMap()};$('credits').onclick=()=>G.sheet('Credits','Everything else is drawn in code.',[['Icons','By Lorc, Delapouite, Caro Asercion and sbed at game-icons.net, CC BY 3.0, recoloured',()=>{},true],['Lettering','Nunito by Vernon Adams, Cyreal and Jacques Le Bailly, and Almendra by Ana Sanfelippo, SIL Open Font License',()=>{},true],['Wood and parchment','UI pack RPG extension by Kenney, CC0',()=>{},true],['Close','',()=>{}]]);$('guide').onclick=()=>guide();$('progress').onclick=progress;$('shut').onclick=()=>K.back();$('back').onclick=()=>{if($('sheet').hidden&&!(game===K&&K.back()))home()};$('gather').onclick=()=>{if(game===K)K.button();else if(G.mode==='volley')G.settle()};
+let size='';addEventListener('resize',()=>{const s=innerWidth+'x'+innerHeight;if(s===size||document.activeElement?.tagName==='INPUT')return;size=s;if(!game)return home();measure();if(game===G)G.layout();});
 measure();home();requestAnimationFrame(frame);
 Promise.all(['700 16px Nunito','800 16px Nunito'].map(f=>document.fonts.load(f))).catch(()=>{});
 // Save when the phone locks or you switch apps.
 document.addEventListener('visibilitychange',()=>{if(document.hidden)game?.leave?.();else last=0});
-window.quiet={K,S,G,open,home}; // for testing from the console
+window.quiet={K,S,G,open,home,TOWN,WANTS,NOISY,DEEDS}; // for testing from the console
 if('serviceWorker'in navigator&&isSecureContext)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
