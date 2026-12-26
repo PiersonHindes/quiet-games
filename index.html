@@ -72,7 +72,9 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:12p
 [data-g=K] #play .ico{filter:none}
 [data-g=K] #hud{display:none}
 [data-g=K] #top{padding:calc(var(--st) + 2px) 4px 0;display:flex;flex-direction:column;align-items:center;gap:4px}
-#stock{display:flex;gap:13px;align-items:center;border:7px solid;border-image:var(--wood) 16 fill/7px;padding:0 5px;height:27px;font-size:15px;line-height:1}
+#stock{align-self:flex-start;display:flex;gap:11px;align-items:center;border:7px solid;border-image:var(--wood) 16 fill/7px;padding:0 5px;height:27px;font-size:15px;line-height:1}
+#stock.tight{gap:6px;padding:0 1px}
+#stock.tight span{gap:2px}
 #stock span{display:flex;align-items:center;gap:4px}
 #stock .ico{width:15px;height:15px;margin:0;color:#f0c98a}
 #goal{text-wrap:balance;text-align:center;border:9px solid;border-image:var(--paper) 14 fill/9px;padding:0 5px;max-width:350px;color:var(--bark);font-size:16px;font-weight:800;line-height:1.2}
@@ -80,7 +82,9 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:12p
 [data-g=K] :is(#dock button,.foot),#kinds button{border:10px solid;border-image:var(--plank) 10 fill/10px;color:var(--cream);font:700 19px/1 Almendra,serif;text-shadow:0 2px 0 #3b220f;text-align:center;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:3px;border-radius:0;background:none}
 [data-g=K] #dock{padding:0 6px;gap:4px;align-items:flex-end}
 [data-g=K] #dock button{border-width:10px 5px;border-image-width:10px;font-size:18px;height:56px;width:auto;margin:0;flex:1;flex-direction:column}
-[data-g=K] #dock #back{flex:none;width:46px}
+[data-g=K] #dock #back{position:fixed;top:calc(var(--st) + 2px);right:max(4px,calc(50vw - 246px));width:42px;height:27px;border:7px solid;border-image:var(--wood) 16 fill/7px}
+[data-g=K] #back::after{content:'';position:absolute;inset:-12px -11px -25px -8px}
+[data-g=K] #back svg{width:19px;height:19px;flex:none}
 [data-g=K] #dock #gather{order:1;flex:1.25;height:64px;font-size:22px;border-image-source:var(--slate)}
 [data-g=K] #realm{order:2}
 [data-g=K] #dock .ico{width:20px;height:20px;margin:0}
@@ -792,9 +796,9 @@ const K={
   hud(){
     const d=this.d,g=$('gather'),a=$('alt'),w=$('realm'),open=!!(this.shelf&&!this.map&&!this.pick);
     $('shelf').hidden=!open;$('dock').hidden=open;const way=this.pick==='path'&&!this.map;$('tabs').hidden=!way;$('surf').hidden=!way||this.mode==='remove';$('stock').hidden=this.map;$('want').hidden=false;g.hidden=false;g.className='';g.disabled=false;w.hidden=open||!!this.pick||this.map;a.hidden=open||!!this.pick;a.className='';
-    if(this.map){const n=this.charters().length;$('goal').textContent=n+' of 10 royal charters, '+this.s.renown+' renown';face(g,'town','To town');face(a,'renown','Council');a.className='say';return}
+    if(this.map){const n=this.charters().length;$('goal').textContent=n+' of 10 charters, '+this.s.renown+' renown';face(g,'town','To town');face(a,'renown','Council');a.className='say';return}
     if(!$('rc'))$('stock').innerHTML=Object.keys(RES).map(k=>'<span role="img" aria-label="'+RES[k][0]+'">'+ico(k)+'<b id="r'+k+'"></b></span>').join('');
-    for(const k in RES){const n=Math.floor(d.res[k]);$('r'+k).textContent=n>9999?(n/1000).toFixed(1)+'k':n}$('ri').parentNode.hidden=d.rank<1&&d.res.i<1;
+    for(const k in RES){const n=Math.floor(d.res[k]);$('r'+k).textContent=n>9999?(n/1000).toFixed(1)+'k':n}$('ri').parentNode.hidden=d.rank<1&&d.res.i<1;$('stock').classList.toggle('tight',$('stock').textContent.length>17);
     const gl=$('goal');gl.textContent=open?'':way?'':this.pick?this.tell():this.rate.f<0&&d.res.f<40?'Food is running low. Build a farm.':this.jobs>this.pop_?'Not enough people for every job. Build homes.':'';
     if(way){const tb=$('tabs');if(tb.dataset.on!==this.mode){tb.dataset.on=this.mode;tb.innerHTML='';for(const [m,n] of[['auto','Auto'],['draw','Draw'],['remove','Remove']]){const b=document.createElement('button');b.innerHTML='<span></span>';b.firstChild.textContent=n;b.className=m===this.mode?'on':'';b.onclick=()=>this.tool(m,this.mode==='auto'&&m==='draw');tb.append(b)}}
       const sf=$('surf');if(!sf.children.length)SURF.forEach((q,v)=>{if(!v)return;const b=document.createElement('button'),c=document.createElement('canvas');c.width=60*DPR;c.height=34*DPR;const x=c.getContext('2d'),was=this.season;x.scale(DPR,DPR);x.transform(28,15,-28,15,30,17);x.beginPath();x.rect(-.5,-.5,1,1);x.clip();this.season=1;this.pave(x,v,9);this.season=was;b.append(c,q.n);b.onclick=()=>this.surface(v);sf.append(b)});[...sf.children].forEach((b,i)=>{b.className=i+1===(this.s.surf||1)?'on':'';b.setAttribute('aria-pressed',b.className==='on')});
